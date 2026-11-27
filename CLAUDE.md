@@ -9,6 +9,13 @@ Owner: Mirza (product designer, not a developer). Talk to him in Indonesian, pla
 - Images in `assets/` (webp). Design source: Figma file H3xKcxupTBgsO9CvZwJbWf.
 - `api/visits.js` = visitor counter (Upstash Redis via Vercel Storage, `VISITS_OFFSET=300`). Never commit secrets.
 
+## Upwork version (mirzawr.com/upwork)
+- `upwork.html` is GENERATED from `index.html` by `node tools/make-upwork.mjs` — never edit it by hand.
+- After ANY change to index.html, run the script and commit upwork.html too (otherwise /upwork goes stale).
+- It removes the Connect section + email; both "Let's talk" buttons open Mirza's Upwork profile. Study cases work as /upwork#adaro etc.
+- Hidden: `noindex` meta + X-Robots-Tag header (vercel.json); never link to /upwork from the main site.
+- Game links get `?from=upwork` so the games' Back button returns to /upwork.
+
 ## How to ship a change (always)
 1. Never push straight to `main` — `main` is the live site.
 2. Make the change on a new branch (e.g. `edit/<short-name>`), commit, push.
