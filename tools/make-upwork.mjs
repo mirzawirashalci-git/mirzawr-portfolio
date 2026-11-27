@@ -30,6 +30,10 @@ step('talk-open', /<button class="btn-talk js-talk" type="button">/g,
   `<a class="btn-talk" href="${UPWORK}" target="_blank" rel="noopener">`, 2);
 step('talk-close', /(<a class="btn-talk"[\s\S]*?<span>Let’s talk<\/span>\n\s*)<\/button>/g, '$1</a>', 2);
 
+// 3b. Envelope icon -> Upwork logo (tools/upwork-icon.svg, traced from Mirza's logo file)
+const ICON = readFileSync(join(root, 'tools/upwork-icon.svg'), 'utf8').trim();
+step('icon', /(<a class="btn-talk"[^>]*>\s*)<svg viewBox="0 0 17 17"[\s\S]*?<\/svg>/g, `$1${ICON}`, 2);
+
 // 4. Remove the email address and the copy-email behaviour
 step('email', /const EMAIL = '[^']*';/, "const EMAIL = '';", 1);
 step('copy', /\n  \$\$\('\.js-talk, \.js-copy'\)\.forEach\(b => b\.addEventListener\('click', copyEmail\)\);/, '', 1);
