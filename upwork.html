@@ -262,6 +262,14 @@
 
   .proj{display:grid;grid-template-columns:44px 144px 1fr;gap:4px 16px}
   .pgrid{display:flex;justify-content:flex-start;margin-left:-5.29px;align-items:center;gap:16px;padding-top:20px}
+  /* cards overlap a little; the hovered one comes to the front and lifts */
+  @media (min-width:561px){
+    .pgrid{gap:0}
+    .pgrid .pcard{margin-right:min(-15px,calc((100% - 810.84px) / 3));z-index:1;transition:opacity .7s var(--ease),filter .7s var(--ease),transform .25s cubic-bezier(.2,.8,.2,1)}
+    .pgrid .pcard:last-child{margin-right:0}
+    .pgrid .pcard:hover,.pgrid .pcard:focus-visible{z-index:5;transform:translateY(-6px) scale(1.04)}
+  }
+  .pc-media img{display:block;width:100%;height:100%;object-fit:cover}
   .pcard{position:relative;display:block;width:202.71px;height:278.96px;padding:5.29px;border-radius:10px;background:rgba(255,255,255,.03);perspective:1200px;color:inherit;text-decoration:none;outline:none;flex:none}
   .pcard::before{content:"";position:absolute;left:12.15px;top:3px;width:178.39px;height:2px;border-radius:2px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.15),rgba(255,255,255,0))}
   .pc{position:relative;width:192px;height:268px;border-radius:9.22px;overflow:hidden;background:linear-gradient(159.49deg,#f5f2eb 7.7%,#e3ddd1 92.3%);box-shadow:0 0 0 1px rgba(0,0,0,.25),0 3px 8px -3px rgba(0,0,0,.65);color:#1d1b17;isolation:isolate;transition:transform .5s var(--spring),box-shadow .3s}
@@ -533,6 +541,15 @@
           <div class="pc-head"><span class="pc-logo"><img src="assets/proj-paws-panic.webp" alt="" width="15" height="15"></span><b>Paws Panic</b><svg class="arrow" viewBox="0 0 16 16" fill="none"><g opacity="0.6"><path d="M4.60577 11.4267L11.394 4.63846M11.3642 10.3251L11.394 4.63846L5.70736 4.66824" stroke="#32302E" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></g></svg></div>
           <div class="pc-media"><video src="assets/proj-paws-panic.mp4" poster="assets/proj-paws-panic-poster.webp" muted loop playsinline preload="none" aria-label="Gameplay of Paws Panic: a black cat hops from rooftop to rooftop, landing perfect jumps and grabbing a ledge"></video></div>
           <p class="pc-desc">Inspired by my pet cat, tests your reflexes as a panicked cat leaps from rooftop to rooftop.</p>
+          <div class="pc-foot">game</div>
+        </div>
+      </a>
+      <a class="pcard reveal" href="/smash-monday?from=upwork">
+        <div class="pc">
+          <div class="pc-shine"></div>
+          <div class="pc-head"><span class="pc-logo"><img src="assets/proj-smash-monday.webp" alt="" width="15" height="15"></span><b>Smash Monday</b><svg class="arrow" viewBox="0 0 16 16" fill="none"><g opacity="0.6"><path d="M4.60577 11.4267L11.394 4.63846M11.3642 10.3251L11.394 4.63846L5.70736 4.66824" stroke="#32302E" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></g></svg></div>
+          <div class="pc-media"><img src="assets/proj-smash-monday-poster.webp" alt="A tidy office desk with an iMac, laptop, lamp and tumbler, ready to be smashed" loading="lazy"></div>
+          <p class="pc-desc">The ultimate stress-relief game until Monday feels a little less personal.</p>
           <div class="pc-foot">game</div>
         </div>
       </a>
