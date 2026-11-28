@@ -779,13 +779,13 @@
       a.addEventListener('pointerleave', () => { c.style.transition = ''; c.style.transform = ''; });
     });
   }
-  /* project cards: keep the small overlap and shrink the whole row if it is wider than the column */
+  /* project cards: full size, may run wider than the column; only shrink if the row would leave the screen */
   const pgrid = $('.pgrid');
   if (pgrid) {
     const fitCards = () => {
       if (matchMedia('(max-width:560px)').matches) { pgrid.style.removeProperty('--pfit'); return; }
       const n = pgrid.children.length, need = n * 202.71 - (n - 1) * 15 - 5.29;
-      const room = pgrid.parentElement.clientWidth;
+      const room = document.documentElement.clientWidth - pgrid.parentElement.getBoundingClientRect().left - 16;
       pgrid.style.setProperty('--pfit', Math.min(1, room / need).toFixed(3));
     };
     fitCards(); addEventListener('resize', fitCards);
