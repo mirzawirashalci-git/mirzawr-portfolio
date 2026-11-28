@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Smash Monday</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=IBM+Plex+Mono:wght@500;600&family=Manrope:wght@500;700;800&family=Montserrat:wght@700&family=Pinyon+Script&family=Silkscreen&display=swap" rel="stylesheet">
+<style>
+/* VOICE: playful relief, a calm white studio you get to wreck.
+   IDEA: the photo's own desk, frozen in a bright product-shot, then broken for real.
+   PICTURE: the full-bleed 3D desk is the picture; the HUD floats like frosted labels.
+   COLOUR and TYPE: white studio, ink #141414, poster lavender #a88bd8, ribbon red #d1242f; Manrope.
+   LAYOUT: title chip top-left, sound/reset top-right, weapon dock bottom-centre, intro card centred. */
+:root{color-scheme:light;--ink:#141414;--mute:#6b6b70;--glass:rgba(255,255,255,.78);--line:rgba(20,20,20,.08);--lav:#a88bd8;--red:#d1242f}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:#f4f4f4;color:var(--ink);font:16px/1.45 Manrope,system-ui,sans-serif;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+#scene{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:none}
+@media (hover:none){#scene{cursor:auto}}
+.panel{background:var(--glass);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.07)}
+.top{position:fixed;top:max(14px,env(safe-area-inset-top));left:14px;right:14px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;pointer-events:none;z-index:3}
+.top>*{pointer-events:auto}
+.back{display:inline-flex;align-items:center;gap:4px;padding:6px 2px;color:#000;text-decoration:underline;text-underline-offset:3px;font:600 14px "IBM Plex Mono",monospace;text-shadow:0 1px 0 rgba(255,255,255,.8)}
+.back:hover{text-decoration-thickness:2px}
+.corner{position:fixed;bottom:max(14px,env(safe-area-inset-bottom));z-index:3}
+.corner{right:14px;display:flex;flex-direction:column;gap:8px}
+@media (max-width:760px){.corner{bottom:calc(max(14px,env(safe-area-inset-bottom)) + 118px)}}
+.logo{display:block;height:clamp(40px,7vw,56px);width:auto;pointer-events:none;filter:drop-shadow(0 1px 0 rgba(255,255,255,.7))}
+.btns{display:flex;gap:8px}
+.icon{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;cursor:pointer;color:var(--ink)}
+.icon svg{width:22px;height:22px}
+.icon[aria-pressed=true] .on,.icon[aria-pressed=false] .off,.icon:not([aria-pressed]) .off{display:none}
+button{font:inherit;color:inherit;border:0;background:none}
+button:focus-visible{outline:3px solid var(--lav);outline-offset:2px}
+.dock{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;z-index:3;max-width:calc(100vw - 20px)}
+.weaps{background:rgba(255,255,255,.82);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:10px;box-shadow:0 10px 30px rgba(0,0,0,.07)}
+.wrow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;align-items:center}
+.weap{display:flex;flex-direction:column;align-items:center;padding:10px 24px;border-radius:8px;cursor:pointer;font:600 16px/24px "IBM Plex Mono",monospace;color:#000;transition:background .15s}
+.weap img{width:36px;height:36px;display:block}
+.weap:hover{background:rgba(0,0,0,.05)}
+.weap[aria-pressed=true]{background:#000;color:#fff}
+.whint{display:flex;justify-content:space-between;gap:12px;font:400 13px "Silkscreen",monospace;color:#535353;white-space:nowrap}
+@media (max-width:560px){.weaps{padding:8px;gap:6px}.wrow{gap:4px}.weap{padding:8px 6px;font-size:14px}.weap img{width:32px;height:32px}.whint{font-size:10px}}
+.keys{font-size:13px;color:var(--mute);font-weight:500;text-align:center;text-shadow:0 1px 0 rgba(255,255,255,.8)}
+.keys b{color:var(--ink)}
+.vig{position:fixed;inset:0;pointer-events:none;z-index:1;background:radial-gradient(120% 90% at 50% 45%,rgba(0,0,0,0) 60%,rgba(0,0,0,.07) 100%)}
+@media (hover:none){#scene{cursor:auto}}
+.veil{position:fixed;inset:0;display:grid;place-items:center;padding:20px;z-index:6;background:rgba(244,244,244,.45);transition:opacity .35s}
+.veil.gone{opacity:0;pointer-events:none}
+.veil[hidden]{display:none}
+.card{width:min(400px,100%);background:rgba(255,255,255,.7);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;align-items:center;box-shadow:0 20px 50px rgba(0,0,0,.1)}
+.hero{padding:24px 24px 0;width:100%}
+.hero img{display:block;width:100%;height:auto;aspect-ratio:352/208;border-radius:8px;background:#f2f4f7}
+.mtext{padding:24px 24px 20px;text-align:center;display:flex;flex-direction:column;gap:4px}
+.mtext h1{margin:0;font:600 20px/28px "IBM Plex Mono",monospace;color:#101828}
+.mtext p{margin:0;font:500 14px/20px "IBM Plex Mono",monospace;color:#475467}
+.mact{padding:0 24px 24px;width:100%}
+.cta{position:relative;width:100%;height:56px;border-radius:14px;border:1px solid rgba(0,0,0,.6);background:linear-gradient(#3a3a3d,#0c0c0d);color:#fff;font:700 16px Montserrat,sans-serif;cursor:pointer;box-shadow:0 4px 0 #000,0 14px 24px rgba(0,0,0,.28),inset 0 -3px 3px rgba(0,0,0,.18),inset 0 1.5px 0 rgba(255,255,255,.35);transition:transform .1s,box-shadow .1s}
+.cta:hover{filter:brightness(1.05)}
+.cta:active{transform:translateY(3px);box-shadow:0 1px 0 #000,0 8px 16px rgba(0,0,0,.24),inset 0 -3px 3px rgba(0,0,0,.18),inset 0 1.5px 0 rgba(255,255,255,.35)}
+.keys2{font-size:13px;font-weight:700;padding:7px 12px;border-radius:99px;background:rgba(20,20,20,.78);color:#fff}
+@media (max-width:600px){.icon{width:44px;height:44px}.weap{min-height:60px}}
+</style>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<canvas id="scene" aria-label="Meja kantor 3D yang bisa dihancurkan"></canvas>
+<div class="vig" aria-hidden="true"></div>
+
+<div class="top">
+  <a class="back" href="/#projects"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>mirzawr.com</a>
+  <img class="logo" src="/smash-monday/ui/logo.png" alt="Smash Monday">
+</div>
+<div class="corner"><button id="mute" class="icon panel" aria-pressed="false" aria-label="Matikan suara">
+      <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
+      <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>
+    </button><button id="reset" class="icon panel" aria-label="Rapikan meja (R)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></svg>
+    </button></div>
+
+<div class="dock">
+  <div class="weaps" role="group" aria-label="Pilih senjata">
+    <div class="wrow">
+      <button class="weap" data-w="hammer" aria-pressed="true"><img src="/smash-monday/ui/hammer.png" alt="">Hammer</button>
+      <button class="weap" data-w="bat" aria-pressed="false"><img src="/smash-monday/ui/bat.png" alt="">Bat</button>
+      <button class="weap" data-w="rock" aria-pressed="false"><img src="/smash-monday/ui/rock.png" alt="">Rock</button>
+      <button class="weap" data-w="torch" aria-pressed="false"><img src="/smash-monday/ui/torch.png" alt="">Torch</button>
+    </div>
+    <div class="whint"><span>“R” for reset</span><span>“Space or click” for Use</span></div>
+  </div>
+</div>
+</div>
+
+<div id="intro" class="veil">
+  <div class="card" role="dialog" aria-labelledby="mt">
+    <div class="hero"><img src="/smash-monday/ui/hero.png" alt="Smash Monday"></div>
+    <div class="mtext">
+      <h1 id="mt">Welcome to Smash Monday!</h1>
+      <p>Cheaper than therapy and safer than telling your boss what you really think. Just wreck the desk!..</p>
+    </div>
+    <div class="mact"><button id="start" class="cta">START SMASH!</button></div>
+  </div>
+</div>
+
+<script>/* opened from mirzawr.com/upwork: Back returns there */try{if(new URLSearchParams(location.search).get('from')==='upwork')document.querySelector('.back').href='/upwork#projects'}catch(e){}</script>
+<script src="/smash-monday/app.js"></script>
+<script>document.getElementById('start').addEventListener('click',function(){try{va('event',{name:'smash-monday-start'})}catch(e){}});</script>
+</body>
+</html>

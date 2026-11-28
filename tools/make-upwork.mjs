@@ -39,7 +39,7 @@ step('email', /const EMAIL = '[^']*';/, "const EMAIL = '';", 1);
 step('copy', /\n  \$\$\('\.js-talk, \.js-copy'\)\.forEach\(b => b\.addEventListener\('click', copyEmail\)\);/, '', 1);
 
 // 5. Games: their Back button returns to /upwork instead of the main site
-step('games', /href="\/(kaiju-roar|paws-panic)"/g, 'href="/$1?from=upwork"', 2);
+step('games', /href="\/(kaiju-roar|paws-panic|smash-monday)"/g, 'href="/$1?from=upwork"', 3);
 
 // Final safety check: no contact info left
 for (const bad of ['@gmail', 'mailto:', 'linkedin.com', 'instagram.com', 'github.com', 'js-copy', 'js-talk']) {
