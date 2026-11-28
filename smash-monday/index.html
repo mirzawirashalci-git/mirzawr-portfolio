@@ -57,6 +57,10 @@ button:focus-visible{outline:3px solid var(--lav);outline-offset:2px}
 .mtext p{margin:0;font:500 14px/20px "IBM Plex Mono",monospace;color:#475467}
 .mact{padding:0 24px 24px;width:100%}
 .cta{position:relative;width:100%;height:56px;border-radius:14px;border:1px solid rgba(0,0,0,.6);background:linear-gradient(#3a3a3d,#0c0c0d);color:#fff;font:700 16px Montserrat,sans-serif;cursor:pointer;box-shadow:0 4px 0 #000,0 14px 24px rgba(0,0,0,.28),inset 0 -3px 3px rgba(0,0,0,.18),inset 0 1.5px 0 rgba(255,255,255,.35);transition:transform .1s,box-shadow .1s}
+.cta.loading{pointer-events:none;color:transparent}
+.cta.loading::after{content:"LOADING\2026";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:10px;color:#fff;font:700 16px Montserrat,sans-serif}
+.cta.loading::before{content:"";position:absolute;left:calc(50% - 74px);top:calc(50% - 9px);width:18px;height:18px;border-radius:50%;border:2.5px solid rgba(255,255,255,.3);border-top-color:#fff;animation:spin .8s linear infinite;z-index:1}
+@keyframes spin{to{transform:rotate(360deg)}}
 .cta:hover{filter:brightness(1.05)}
 .cta:active{transform:translateY(3px);box-shadow:0 1px 0 #000,0 8px 16px rgba(0,0,0,.24),inset 0 -3px 3px rgba(0,0,0,.18),inset 0 1.5px 0 rgba(255,255,255,.35)}
 .keys2{font-size:13px;font-weight:700;padding:7px 12px;border-radius:99px;background:rgba(20,20,20,.78);color:#fff}
@@ -105,6 +109,8 @@ button:focus-visible{outline:3px solid var(--lav);outline-offset:2px}
 </div>
 
 <script>/* opened from mirzawr.com/upwork: Back returns there */try{if(new URLSearchParams(location.search).get('from')==='upwork')document.querySelector('.back').href='/upwork#projects'}catch(e){}</script>
+<script>/* START tapped before the game finished loading: show a loading state, start automatically when ready */
+document.getElementById('start').addEventListener('click',function(){if(window.__ready)return;window.__wantStart=true;this.classList.add('loading');this.setAttribute('aria-busy','true')});</script>
 <script src="/smash-monday/app.js"></script>
 <script>document.getElementById('start').addEventListener('click',function(){try{va('event',{name:'smash-monday-start'})}catch(e){}});</script>
 </body>
