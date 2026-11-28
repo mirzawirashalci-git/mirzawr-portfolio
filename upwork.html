@@ -267,7 +267,13 @@
     .pgrid{gap:0;zoom:var(--pfit,1)}
     .pgrid .pcard{margin-right:-15px;z-index:1;transition:opacity .7s var(--ease),filter .7s var(--ease),transform .25s cubic-bezier(.2,.8,.2,1)}
     .pgrid .pcard:last-child{margin-right:0}
-    .pgrid .pcard:hover,.pgrid .pcard:focus-visible{z-index:5;transform:translateY(-6px) scale(1.04)}
+    /* a little untidy, like cards dropped on a table */
+    .pgrid .pcard.in{transform:translateY(var(--dy,0)) rotate(var(--rot,0))}
+    .pgrid .pcard:nth-child(4n+1){--rot:-2.2deg;--dy:6px}
+    .pgrid .pcard:nth-child(4n+2){--rot:1.6deg;--dy:-4px}
+    .pgrid .pcard:nth-child(4n+3){--rot:-1deg;--dy:8px}
+    .pgrid .pcard:nth-child(4n+4){--rot:2.4deg;--dy:-2px}
+    .pgrid .pcard.in:hover,.pgrid .pcard.in:focus-visible{z-index:5;transform:translateY(-8px) rotate(0) scale(1.04)}
   }
   
   .pcard{position:relative;display:block;width:202.71px;height:278.96px;padding:5.29px;border-radius:10px;background:rgba(255,255,255,.03);perspective:1200px;color:inherit;text-decoration:none;outline:none;flex:none}
