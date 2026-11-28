@@ -25,7 +25,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#f4f4f4;color:var(--in
 .back:hover{text-decoration-thickness:2px}
 .corner{position:fixed;bottom:max(14px,env(safe-area-inset-bottom));z-index:3}
 .corner{right:14px;display:flex;flex-direction:column;gap:8px}
-@media (max-width:760px){.dock{left:10px;transform:none;max-width:calc(100vw - 76px)}.corner{right:10px;gap:6px}.corner .icon{width:46px;height:46px}}
+@media (max-width:760px){body .dock{left:10px;right:66px;width:auto;max-width:none;transform:none;align-items:stretch}body .weaps{width:100%}.corner{right:10px;gap:6px}.corner .icon{width:46px;height:46px}}
 .logo{display:block;height:clamp(40px,7vw,56px);width:auto;pointer-events:none;filter:drop-shadow(0 1px 0 rgba(255,255,255,.7))}
 .btns{display:flex;gap:8px}
 .icon{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;cursor:pointer;color:var(--ink)}
