@@ -33,4 +33,5 @@ Owner: Mirza (product designer, not a developer). Talk to him in Indonesian, pla
 ## Design rules kept so far
 - Home: soft blue gradient, top underwater light shafts + bottom caustics (WebGL), pixel clownfish follows cursor.
 - Study case pages: white background, no effects, no fish, no bubbles; Back pill in bottom nav.
-- Browser title always "Mirza's Portfolio"; no social preview image.
+- Browser title always "Mirza's Portfolio".
+- Social preview: `og-image.jpg` (1200×630) + OG/Twitter meta tags in index.html head. When the image changes, bump `?v=` in both og:image and twitter:image, then re-scrape in Meta Sharing Debugger (developers.facebook.com/tools/debug) for mirzawr.com and www.mirzawr.com.
