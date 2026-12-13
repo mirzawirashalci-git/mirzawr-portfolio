@@ -276,7 +276,9 @@
   .pgrid{display:flex;justify-content:flex-start;margin-left:-5.29px;align-items:center;gap:16px;padding-top:20px}
   /* cards overlap a little; the hovered one comes to the front and lifts */
   @media (min-width:561px){
-    .pgrid{gap:0;zoom:var(--pfit,1)}
+    /* 3 cards per row (5 cards: 3 on top, 2 below) */
+    .pgrid{gap:0;zoom:var(--pfit,1);flex-wrap:wrap;width:580px;row-gap:18px}
+    .pgrid .pcard:nth-child(3n){margin-right:0}
     .pgrid .pcard{margin-right:-15px;z-index:1;transition:opacity .7s var(--ease),filter .7s var(--ease),transform .25s cubic-bezier(.2,.8,.2,1)}
     .pgrid .pcard:last-child{margin-right:0}
     /* a little untidy, like cards dropped on a table */
@@ -574,6 +576,15 @@
           <div class="pc-foot">game</div>
         </div>
       </a>
+      <a class="pcard reveal" href="/anemone-cove">
+        <div class="pc">
+          <div class="pc-shine"></div>
+          <div class="pc-head"><span class="pc-logo"><img src="assets/proj-anemone-cove.webp" alt="" width="15" height="15"></span><b>Anemone Cove</b><svg class="arrow" viewBox="0 0 16 16" fill="none"><g opacity="0.6"><path d="M4.60577 11.4267L11.394 4.63846M11.3642 10.3251L11.394 4.63846L5.70736 4.66824" stroke="#32302E" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></g></svg></div>
+          <div class="pc-media"><video src="assets/proj-anemone-cove.mp4" poster="assets/proj-anemone-cove-poster.webp" muted loop playsinline preload="none" aria-label="Gameplay of Anemone Cove: a clownfish parent swims through a reef, gathering its little fry and leading them home to the anemone"></video></div>
+          <p class="pc-desc">A cozy 3D game: play as a clownfish parent gathering your little fry and guiding them home to the anemone.</p>
+          <div class="pc-foot">game</div>
+        </div>
+      </a>
     </div>
   </section>
 
@@ -821,7 +832,7 @@
   if (pgrid) {
     const fitCards = () => {
       if (matchMedia('(max-width:560px)').matches) { pgrid.style.removeProperty('--pfit'); return; }
-      const n = pgrid.children.length, need = n * 202.71 - (n - 1) * 15 - 5.29;
+      const n = Math.min(3, pgrid.children.length), need = n * 202.71 - (n - 1) * 15 - 5.29;
       const room = document.documentElement.clientWidth - pgrid.parentElement.getBoundingClientRect().left - 16;
       pgrid.style.setProperty('--pfit', Math.min(1, room / need).toFixed(3));
     };

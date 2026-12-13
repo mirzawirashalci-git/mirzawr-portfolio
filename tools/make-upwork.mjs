@@ -41,6 +41,10 @@ step('copy', /\n  \$\$\('\.js-talk, \.js-copy'\)\.forEach\(b => b\.addEventListe
 // 5. Games: their Back button returns to /upwork instead of the main site
 step('games', /href="\/(kaiju-roar|paws-panic|smash-monday)"/g, 'href="/$1?from=upwork"', 3);
 
+// 6. Anemone Cove is hidden here: the game file is kept as-is and its only
+//    exit ("Go to mirzawr.com") leads to the main site, which has contact info.
+step('anemone', /\n      <a class="pcard reveal" href="\/anemone-cove">[\s\S]*?<\/a>(?=\n)/, '', 1);
+
 // Final safety check: no contact info left
 for (const bad of ['@gmail', 'mailto:', 'linkedin.com', 'instagram.com', 'github.com', 'js-copy', 'js-talk']) {
   if (html.includes(bad)) throw new Error(`contact info still present: ${bad}`);

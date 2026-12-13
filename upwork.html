@@ -277,7 +277,9 @@
   .pgrid{display:flex;justify-content:flex-start;margin-left:-5.29px;align-items:center;gap:16px;padding-top:20px}
   /* cards overlap a little; the hovered one comes to the front and lifts */
   @media (min-width:561px){
-    .pgrid{gap:0;zoom:var(--pfit,1)}
+    /* 3 cards per row (5 cards: 3 on top, 2 below) */
+    .pgrid{gap:0;zoom:var(--pfit,1);flex-wrap:wrap;width:580px;row-gap:18px}
+    .pgrid .pcard:nth-child(3n){margin-right:0}
     .pgrid .pcard{margin-right:-15px;z-index:1;transition:opacity .7s var(--ease),filter .7s var(--ease),transform .25s cubic-bezier(.2,.8,.2,1)}
     .pgrid .pcard:last-child{margin-right:0}
     /* a little untidy, like cards dropped on a table */
@@ -811,7 +813,7 @@
   if (pgrid) {
     const fitCards = () => {
       if (matchMedia('(max-width:560px)').matches) { pgrid.style.removeProperty('--pfit'); return; }
-      const n = pgrid.children.length, need = n * 202.71 - (n - 1) * 15 - 5.29;
+      const n = Math.min(3, pgrid.children.length), need = n * 202.71 - (n - 1) * 15 - 5.29;
       const room = document.documentElement.clientWidth - pgrid.parentElement.getBoundingClientRect().left - 16;
       pgrid.style.setProperty('--pfit', Math.min(1, room / need).toFixed(3));
     };
