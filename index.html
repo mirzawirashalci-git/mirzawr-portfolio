@@ -457,6 +457,12 @@
     .proj{grid-template-columns:44px 1fr}
     .pgrid{flex-wrap:wrap;justify-content:center;gap:12px;margin-left:0}
     .pcard{zoom:1.3}
+    /* tilted a little, like the desktop cards dropped on a table */
+    .pgrid .pcard.in{transform:translateX(var(--mx,0)) rotate(var(--rot,0))}
+    .pgrid .pcard:nth-child(4n+1){--rot:-2.2deg;--mx:-6px}
+    .pgrid .pcard:nth-child(4n+2){--rot:1.6deg;--mx:6px}
+    .pgrid .pcard:nth-child(4n+3){--rot:-1deg;--mx:-4px}
+    .pgrid .pcard:nth-child(4n+4){--rot:2.4deg;--mx:5px}
     .exp{column-gap:14px}
     .proj .desc{grid-column:2}
     .debto{flex-direction:column}
