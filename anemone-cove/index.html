@@ -243,7 +243,7 @@ const rand=(a,b)=>a+Math.random()*(b-a);
 const TAU=Math.PI*2,WORLD_R=115,FISH_Y=2.4,SAFE_R=24,SURF_Y=18;
 const isTouch=matchMedia('(pointer:coarse)').matches;
 const HQ=!isTouch&&Math.min(screen.width,screen.height)>=700;
-const Q=HQ?{pr:2,shadow:2048,grass:24000,shells:9,corals:1,post:true,bloom:true,msaa:4,tilt:11,kN:2,caus2:true,rockDetail:4}:{pr:2,shadow:1024,grass:9000,shells:9,corals:.55,post:true,bloom:false,msaa:0,tilt:7,kN:2,caus2:false,rockDetail:3};
+const Q=HQ?{pr:1.5,shadow:2048,grass:24000,shells:9,corals:1,post:true,bloom:true,msaa:2,tilt:11,kN:2,caus2:true,rockDetail:4}:{pr:2,shadow:1024,grass:9000,shells:9,corals:.55,post:true,bloom:false,msaa:0,tilt:7,kN:2,caus2:false,rockDetail:3};
 const lerpAngle=(a,b,k)=>{let d=((b-a+Math.PI)%TAU+TAU)%TAU-Math.PI;return a+d*k;};
 const hyp=(ax,az,bx,bz)=>Math.hypot(ax-bx,az-bz);
 const sstep=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t);};
@@ -260,7 +260,7 @@ const needFor=s=>s<CHECKS.length?CHECKS[s]:400+(s-CHECKS.length+1)*120;
 /* ---------------- renderer ---------------- */
 const canvas=$('c');
 const renderer=new THREE.WebGLRenderer({canvas,antialias:!Q.post,powerPreference:isTouch?'low-power':'high-performance'});
-let pixelRatio=Math.min(devicePixelRatio||1,Q.pr),meadowIM=null,shF=0,sunMoved=true,sunX=1e9,sunZ=1e9;const shellN={value:Q.shells};renderer.setPixelRatio(pixelRatio);
+const vsync={n:0,s:[],last:0,ms:16.7};let pixelRatio=Math.min(devicePixelRatio||1,Q.pr),meadowIM=null,shF=0,sunMoved=true,sunX=1e9,sunZ=1e9;const shellN={value:Q.shells};renderer.setPixelRatio(pixelRatio);
 renderer.toneMapping=THREE.NeutralToneMapping;renderer.toneMappingExposure=1.08;
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=HQ?THREE.PCFSoftShadowMap:THREE.PCFShadowMap;
 const scene=new THREE.Scene();
@@ -1263,14 +1263,14 @@ const tmp=new THREE.Vector3(),tmp2=new THREE.Vector3(),fwd=new THREE.Vector3();
 let lastT=performance.now(),saveT=0;const perf={acc:0,n:0,cool:3,fast:0,downs:0};
 /* phones run cooler: 40 fps while playing, 20 fps on the home screen or when nobody has touched the screen for a while */
 let lastIn=performance.now(),nextF=0;for(const ev of ['pointerdown','pointermove','keydown','touchstart'])addEventListener(ev,()=>{lastIn=performance.now();},{passive:true});
-function frame(now){requestAnimationFrame(frame);
-  {const idle=!game.started||(!input.hold&&!input.joy&&now-lastIn>6000);const minMs=isTouch?(idle?50:33.3):(idle?33.3:16.6);perf.min=minMs/1000;perf.idle=idle;if(now<nextF-2)return;nextF=Math.max(nextF+minMs,now-minMs*.5);}
+function frame(now){requestAnimationFrame(frame);if(vsync.n<60){const d=now-vsync.last;if(vsync.last&&d>3&&d<40){vsync.s.push(d);if(++vsync.n===60){vsync.s.sort((a,b)=>a-b);vsync.ms=vsync.s[30];}}vsync.last=now;}
+  {const idle=!game.started||(!input.hold&&!input.joy&&now-lastIn>6000);const minMs=isTouch?(idle?50:33.3):(idle?33.3:(vsync.ms<11?25:16.6));perf.min=minMs/1000;perf.idle=idle;if(now<nextF-2)return;nextF=Math.max(nextF+minMs,now-minMs*.5);}
   const dt=Math.min(.066,(now-lastT)/1000);lastT=now;const t=(game.t+=dt);U.uTime.value=t;
-  update(dt,t);if(isTouch){renderer.shadowMap.autoUpdate=false;if(sunMoved||(++shF%3)===0)renderer.shadowMap.needsUpdate=true;sunMoved=false;}if(composer)composer.render(dt);else renderer.render(scene,camera);adapt(dt);}
+  update(dt,t);{renderer.shadowMap.autoUpdate=false;if(sunMoved||(++shF%(isTouch?3:2))===0)renderer.shadowMap.needsUpdate=true;sunMoved=false;}if(composer)composer.render(dt);else renderer.render(scene,camera);adapt(dt);}
 requestAnimationFrame(frame);
 function adapt(dt){if(perf.idle){perf.acc=0;perf.n=0;return;}perf.acc+=dt;perf.n++;perf.cool-=dt;if(perf.acc<1.5||perf.cool>0)return;const avg=perf.acc/perf.n;perf.acc=0;perf.n=0;
   /* phones: keep the picture sharp — give up shadows first, then a little grass depth, and only then resolution (never below 1.5x) */
-  const max=Math.min(devicePixelRatio||1,Q.pr),floor=isTouch?Math.min(max,1.5):.75,slow=isTouch?Math.max(1/24,(perf.min||0)*1.5):1/38;let np=pixelRatio;
+  const max=Math.min(devicePixelRatio||1,Q.pr),floor=isTouch?Math.min(max,1.5):.75,slow=Math.max(isTouch?1/24:1/38,(perf.min||0)*1.5);let np=pixelRatio;
   if(avg>slow){if(isTouch&&sun.castShadow){sun.castShadow=false;perf.cool=2;return;}
     if(!isTouch&&pixelRatio>Math.max(floor,1.25))np=Math.max(floor,pixelRatio-.25);
     else if(!isTouch&&meadowIM&&meadowIM.count>3){meadowIM.count--;shellN.value=meadowIM.count;perf.cool=2;return;}
@@ -1278,7 +1278,7 @@ function adapt(dt){if(perf.idle){perf.acc=0;perf.n=0;return;}perf.acc+=dt;perf.n
     else if(pixelRatio>floor&&(!isTouch||avg>1/15))np=Math.max(floor,pixelRatio-.25);}
   /* only step quality back up after a long, steady run of fast frames, and stop trying after it had to drop twice —
      flipping resolution up and down rebuilds the frame buffers and shows up as a flash */
-  else{perf.fast=avg<(isTouch&&perf.min?perf.min*1.12:1/56)?perf.fast+1:0;if(perf.fast>=4&&perf.downs<2){perf.fast=0;
+  else{perf.fast=avg<(perf.min?perf.min*1.12:1/56)?perf.fast+1:0;if(perf.fast>=4&&perf.downs<2){perf.fast=0;
     if(pixelRatio<max)np=Math.min(max,pixelRatio+.25);else if(isTouch&&!sun.castShadow&&!perf.shBack){perf.shBack=1;sun.castShadow=true;sunMoved=true;perf.cool=4;return;}else if(meadowIM&&meadowIM.count<Q.shells){meadowIM.count++;shellN.value=meadowIM.count;perf.cool=4;return;}}}
   if(np!==pixelRatio){if(np<pixelRatio)perf.downs++;pixelRatio=np;resize();perf.cool=6;}}
 /* organic swimming: the fish turns with angular velocity (ease in/out), only swims forward,
