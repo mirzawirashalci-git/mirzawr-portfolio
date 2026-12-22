@@ -389,8 +389,14 @@
   /* Lightbox */
   .lb{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:24px;background:rgba(var(--bg-rgb),.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .25s}
   .lb.open{opacity:1;pointer-events:auto;cursor:zoom-out}
-  .lb img{max-width:min(1100px,100%);max-height:86vh;transform:scale(.94);transition:transform .4s var(--spring)}
-  .lb.open img{transform:none}
+  /* the box has its final size from the start (--ar = width/height, --w = widest it may get), so swapping preview -> sharp never jumps */
+  .lb-box{position:relative;width:min(var(--w,1100px),100%,calc(86vh * var(--ar,1.5)));aspect-ratio:var(--ar,1.5);transform:scale(.94);transition:transform .4s var(--spring)}
+  .lb.open .lb-box{transform:none}
+  .lb-box img,.lb-box video{position:absolute;inset:0;display:block;width:100%;height:100%}
+  .lb-box video{border-radius:8px;object-fit:cover}
+  .lb-box.loading{border-radius:8px;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%) 0 0/200% 100%,rgba(128,132,140,.22);animation:lbShimmer 1.3s linear infinite}
+  html.dark .lb-box.loading{background-image:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.1) 50%,transparent 70%)}
+  @keyframes lbShimmer{from{background-position:150% 0,0 0}to{background-position:-50% 0,0 0}}
   .lb .cap{position:absolute;bottom:22px;left:0;right:0;text-align:center;font-family:'Geist Mono',monospace;font-size:12px;color:var(--muted)}
 
   /* Study case placeholder view */
@@ -607,7 +613,7 @@
     <div class="item reveal">
       <a class="t-title t-link" href="https://www.notaplus.id" target="_blank" rel="noopener">Notaplus<svg class="arrow" viewBox="0 0 16 16" fill="none"><g opacity="0.6"><path d="M4.60577 11.4267L11.394 4.63846M11.3642 10.3251L11.394 4.63846L5.70736 4.66824" stroke="#32302E" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></g></svg></a>
       <div class="t-sub" style="max-width:484px">Indonesia focused boutiques advisory landing page</div>
-      <div class="media"><div class="wvid np"><video src="assets/work-notaplus.mp4" poster="assets/work-notaplus-poster.webp" muted loop playsinline preload="none" aria-label="Notaplus landing page walkthrough"></video></div></div>
+      <div class="media"><div class="wvid np shot" data-cap="Notaplus — Landing page"><video src="assets/work-notaplus.mp4" poster="assets/work-notaplus-poster.webp" muted loop playsinline preload="none" aria-label="Notaplus landing page walkthrough"></video></div></div>
     </div>
     <div class="item reveal">
       <div class="t-title">DGI Landing Page</div>
@@ -633,7 +639,7 @@
       </div>
     </div>
     <div class="item reveal">
-      <div class="media"><div class="wvid"><video src="assets/work-datalabs.mp4" poster="assets/work-datalabs-poster.webp" muted loop playsinline preload="none" aria-label="datalabs landing page hero with animated background"></video></div></div>
+      <div class="media"><div class="wvid shot" data-cap="Datalabs — Landing page"><video src="assets/work-datalabs.mp4" poster="assets/work-datalabs-poster.webp" muted loop playsinline preload="none" aria-label="datalabs landing page hero with animated background"></video></div></div>
       <div class="media debto" style="padding-top:10px">
         <div>
           <div class="shot" data-cap="Farm Asisten — Mobile app" data-full="assets/work-adaro-mobile@full.webp"><img src="assets/work-adaro-mobile.webp" alt="Farm Asisten mobile app screens" loading="lazy"></div>
@@ -667,7 +673,7 @@
 
 <div class="fish" id="fish"><div class="fish-inner"><svg class="fish-svg" viewBox="0 0 33 20" width="40" height="24" shape-rendering="crispEdges" aria-hidden="true"><g class="fish-body"><rect x="12" y="0" width="4" height="1" fill="#000"/><rect x="11" y="1" width="6" height="1" fill="#000"/><rect x="10" y="2" width="2" height="1" fill="#000"/><rect x="12" y="2" width="4" height="1" fill="#F66D1E"/><rect x="16" y="2" width="2" height="1" fill="#000"/><rect x="10" y="3" width="1" height="1" fill="#000"/><rect x="11" y="3" width="6" height="1" fill="#F66D1E"/><rect x="17" y="3" width="1" height="1" fill="#000"/><rect x="9" y="4" width="9" height="1" fill="#000"/><rect x="21" y="4" width="3" height="1" fill="#000"/><rect x="6" y="5" width="3" height="1" fill="#000"/><rect x="9" y="5" width="6" height="1" fill="#F66D1E"/><rect x="15" y="5" width="3" height="1" fill="#fff"/><rect x="18" y="5" width="3" height="1" fill="#000"/><rect x="21" y="5" width="3" height="1" fill="#F66D1E"/><rect x="24" y="5" width="1" height="1" fill="#000"/><rect x="4" y="6" width="2" height="1" fill="#000"/><rect x="6" y="6" width="3" height="1" fill="#fff"/><rect x="9" y="6" width="6" height="1" fill="#F66D1E"/><rect x="15" y="6" width="4" height="1" fill="#fff"/><rect x="19" y="6" width="2" height="1" fill="#F66D1E"/><rect x="21" y="6" width="2" height="1" fill="#000"/><rect x="23" y="6" width="2" height="1" fill="#F66D1E"/><rect x="25" y="6" width="1" height="1" fill="#000"/><rect x="3" y="7" width="1" height="1" fill="#000"/><rect x="4" y="7" width="3" height="1" fill="#F66D1E"/><rect x="7" y="7" width="3" height="1" fill="#fff"/><rect x="10" y="7" width="5" height="1" fill="#F66D1E"/><rect x="15" y="7" width="4" height="1" fill="#fff"/><rect x="19" y="7" width="4" height="1" fill="#F66D1E"/><rect x="23" y="7" width="1" height="1" fill="#000"/><rect x="24" y="7" width="1" height="1" fill="#F66D1E"/><rect x="25" y="7" width="1" height="1" fill="#000"/><rect x="2" y="8" width="1" height="1" fill="#000"/><rect x="3" y="8" width="5" height="1" fill="#F66D1E"/><rect x="8" y="8" width="3" height="1" fill="#fff"/><rect x="11" y="8" width="3" height="1" fill="#F66D1E"/><rect x="14" y="8" width="5" height="1" fill="#fff"/><rect x="19" y="8" width="5" height="1" fill="#F66D1E"/><rect x="24" y="8" width="2" height="1" fill="#000"/><rect x="1" y="9" width="1" height="1" fill="#000"/><rect x="2" y="9" width="7" height="1" fill="#F66D1E"/><rect x="9" y="9" width="2" height="1" fill="#fff"/><rect x="11" y="9" width="3" height="1" fill="#F66D1E"/><rect x="14" y="9" width="5" height="1" fill="#fff"/><rect x="19" y="9" width="5" height="1" fill="#F66D1E"/><rect x="24" y="9" width="1" height="1" fill="#fff"/><rect x="25" y="9" width="1" height="1" fill="#000"/><rect x="1" y="10" width="1" height="1" fill="#000"/><rect x="2" y="10" width="3" height="1" fill="#F66D1E"/><rect x="5" y="10" width="1" height="1" fill="#000"/><rect x="6" y="10" width="3" height="1" fill="#F66D1E"/><rect x="9" y="10" width="2" height="1" fill="#fff"/><rect x="11" y="10" width="2" height="1" fill="#F66D1E"/><rect x="13" y="10" width="5" height="1" fill="#fff"/><rect x="18" y="10" width="5" height="1" fill="#F66D1E"/><rect x="23" y="10" width="3" height="1" fill="#fff"/><rect x="0" y="11" width="1" height="1" fill="#000"/><rect x="1" y="11" width="4" height="1" fill="#F66D1E"/><rect x="5" y="11" width="1" height="1" fill="#000"/><rect x="6" y="11" width="3" height="1" fill="#F66D1E"/><rect x="9" y="11" width="2" height="1" fill="#fff"/><rect x="11" y="11" width="3" height="1" fill="#F66D1E"/><rect x="14" y="11" width="4" height="1" fill="#fff"/><rect x="18" y="11" width="5" height="1" fill="#F66D1E"/><rect x="23" y="11" width="3" height="1" fill="#fff"/><rect x="0" y="12" width="1" height="1" fill="#000"/><rect x="1" y="12" width="8" height="1" fill="#F66D1E"/><rect x="9" y="12" width="2" height="1" fill="#fff"/><rect x="11" y="12" width="4" height="1" fill="#F66D1E"/><rect x="15" y="12" width="3" height="1" fill="#fff"/><rect x="18" y="12" width="5" height="1" fill="#F66D1E"/><rect x="23" y="12" width="3" height="1" fill="#fff"/><rect x="0" y="13" width="1" height="1" fill="#000"/><rect x="1" y="13" width="8" height="1" fill="#F66D1E"/><rect x="9" y="13" width="2" height="1" fill="#fff"/><rect x="11" y="13" width="5" height="1" fill="#F66D1E"/><rect x="16" y="13" width="2" height="1" fill="#fff"/><rect x="18" y="13" width="5" height="1" fill="#F66D1E"/><rect x="23" y="13" width="3" height="1" fill="#fff"/><rect x="1" y="14" width="1" height="1" fill="#000"/><rect x="2" y="14" width="7" height="1" fill="#F66D1E"/><rect x="9" y="14" width="2" height="1" fill="#fff"/><rect x="11" y="14" width="5" height="1" fill="#F66D1E"/><rect x="16" y="14" width="3" height="1" fill="#fff"/><rect x="19" y="14" width="5" height="1" fill="#F66D1E"/><rect x="24" y="14" width="1" height="1" fill="#fff"/><rect x="25" y="14" width="1" height="1" fill="#000"/><rect x="2" y="15" width="1" height="1" fill="#000"/><rect x="3" y="15" width="5" height="1" fill="#F66D1E"/><rect x="8" y="15" width="3" height="1" fill="#fff"/><rect x="11" y="15" width="5" height="1" fill="#F66D1E"/><rect x="16" y="15" width="3" height="1" fill="#fff"/><rect x="19" y="15" width="5" height="1" fill="#F66D1E"/><rect x="24" y="15" width="2" height="1" fill="#000"/><rect x="3" y="16" width="1" height="1" fill="#000"/><rect x="4" y="16" width="3" height="1" fill="#F66D1E"/><rect x="7" y="16" width="3" height="1" fill="#fff"/><rect x="10" y="16" width="5" height="1" fill="#F66D1E"/><rect x="15" y="16" width="4" height="1" fill="#fff"/><rect x="19" y="16" width="4" height="1" fill="#F66D1E"/><rect x="23" y="16" width="1" height="1" fill="#000"/><rect x="24" y="16" width="1" height="1" fill="#F66D1E"/><rect x="25" y="16" width="1" height="1" fill="#000"/><rect x="4" y="17" width="2" height="1" fill="#000"/><rect x="6" y="17" width="3" height="1" fill="#fff"/><rect x="9" y="17" width="5" height="1" fill="#F66D1E"/><rect x="14" y="17" width="5" height="1" fill="#fff"/><rect x="19" y="17" width="2" height="1" fill="#F66D1E"/><rect x="21" y="17" width="2" height="1" fill="#000"/><rect x="23" y="17" width="2" height="1" fill="#F66D1E"/><rect x="25" y="17" width="1" height="1" fill="#000"/><rect x="6" y="18" width="3" height="1" fill="#000"/><rect x="9" y="18" width="4" height="1" fill="#F66D1E"/><rect x="13" y="18" width="5" height="1" fill="#fff"/><rect x="18" y="18" width="3" height="1" fill="#000"/><rect x="21" y="18" width="3" height="1" fill="#F66D1E"/><rect x="24" y="18" width="1" height="1" fill="#000"/><rect x="9" y="19" width="9" height="1" fill="#000"/><rect x="21" y="19" width="3" height="1" fill="#000"/></g><g class="fish-fin"><rect x="11" y="11" width="1" height="1" fill="#F66D1E"/><rect x="12" y="11" width="2" height="1" fill="#000"/><rect x="11" y="12" width="3" height="1" fill="#F66D1E"/><rect x="14" y="12" width="1" height="1" fill="#000"/><rect x="11" y="13" width="4" height="1" fill="#F66D1E"/><rect x="15" y="13" width="1" height="1" fill="#000"/><rect x="11" y="14" width="4" height="1" fill="#F66D1E"/><rect x="15" y="14" width="1" height="1" fill="#000"/><rect x="11" y="15" width="4" height="1" fill="#F66D1E"/><rect x="15" y="15" width="1" height="1" fill="#000"/><rect x="10" y="16" width="4" height="1" fill="#F66D1E"/><rect x="14" y="16" width="1" height="1" fill="#000"/><rect x="9" y="17" width="2" height="1" fill="#F66D1E"/><rect x="11" y="17" width="3" height="1" fill="#000"/></g><g class="fish-tail"><rect x="28" y="8" width="3" height="1" fill="#000"/><rect x="26" y="9" width="2" height="1" fill="#000"/><rect x="28" y="9" width="2" height="1" fill="#F66D1E"/><rect x="30" y="9" width="2" height="1" fill="#000"/><rect x="26" y="10" width="2" height="1" fill="#fff"/><rect x="28" y="10" width="3" height="1" fill="#F66D1E"/><rect x="31" y="10" width="2" height="1" fill="#000"/><rect x="26" y="11" width="1" height="1" fill="#fff"/><rect x="27" y="11" width="4" height="1" fill="#F66D1E"/><rect x="31" y="11" width="2" height="1" fill="#000"/><rect x="26" y="12" width="1" height="1" fill="#fff"/><rect x="27" y="12" width="4" height="1" fill="#F66D1E"/><rect x="31" y="12" width="2" height="1" fill="#000"/><rect x="26" y="13" width="2" height="1" fill="#fff"/><rect x="28" y="13" width="3" height="1" fill="#F66D1E"/><rect x="31" y="13" width="2" height="1" fill="#000"/><rect x="26" y="14" width="2" height="1" fill="#000"/><rect x="28" y="14" width="2" height="1" fill="#F66D1E"/><rect x="30" y="14" width="2" height="1" fill="#000"/><rect x="28" y="15" width="3" height="1" fill="#000"/></g></svg></div></div>
 
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image preview"><img alt=""><div class="cap"></div></div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image preview"><div class="lb-box"></div><div class="cap"></div></div>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -828,12 +834,45 @@
   const observe = () => $$('.reveal:not(.in)').forEach((el,i) => { el.style.transitionDelay = (Math.min(i,6)*50)+'ms'; io.observe(el); });
 
   /* ---------- Lightbox ---------- */
-  const lb = $('#lb'), lbImg = $('img', lb), lbCap = $('.cap', lb);
-  document.addEventListener('click', e => { const s = e.target.closest('.shot'); if (!s) return;
-    const full = s.dataset.full; lbImg.style.maxWidth = '';
-    if (full) { lbImg.onload = () => { lbImg.style.maxWidth = `min(1100px, 100%, ${Math.round(lbImg.naturalWidth/2)}px)`; lbImg.onload = null; }; }
-    lbImg.src = full || $('img', s).src; lbCap.textContent = s.dataset.cap || ''; lb.classList.add('open'); });
-  function closeLb(){ lb.classList.remove('open'); }
+  // Every open starts with an empty box, so the previously opened work can never show.
+  // Order: small preview already on the page, then the sharp version once ready; skeleton only while there is nothing to show.
+  const lb = $('#lb'), lbBox = $('.lb-box', lb), lbCap = $('.cap', lb);
+  let lbOpen = 0, lbSource = null; // lbOpen: number of the current open, so late downloads from an earlier one are ignored
+  const lbCalm = matchMedia('(prefers-reduced-motion: reduce)');
+  const lbSize = (w, h, max) => { if (!w || !h) return; lbBox.style.setProperty('--ar', w / h); lbBox.style.setProperty('--w', Math.min(1100, max) + 'px'); };
+  function lbImage(s, turn){
+    const src = $('img', s), full = s.dataset.full;
+    const show = im => { lbSize(im.naturalWidth, im.naturalHeight, full ? 1100 : im.naturalWidth); lbBox.replaceChildren(im); lbBox.classList.remove('loading'); };
+    const load = url => { const im = new Image(); im.alt = src.alt; im.src = url; return im; };
+    let sharp = false;
+    lbSize(+src.getAttribute('width'), +src.getAttribute('height'), 1100);
+    if (src.complete && src.naturalWidth) { const im = src.cloneNode(); im.removeAttribute('style'); im.loading = 'eager'; if (full) im.style.borderRadius = getComputedStyle(s).borderRadius; lbSize(src.naturalWidth, src.naturalHeight, full ? 1100 : src.naturalWidth); lbBox.replaceChildren(im); lbBox.classList.remove('loading'); }
+    else { const im = load(src.src); im.onload = () => { if (turn === lbOpen && !sharp) show(im); }; }
+    if (full) { const im = load(full); im.decode().then(() => { if (turn === lbOpen) { sharp = true; show(im); } }).catch(() => {}); }
+  }
+  function lbVideo(s){
+    const src = $('video', s), v = document.createElement('video');
+    lbSize(s.offsetWidth, s.offsetHeight, 1100);
+    v.muted = v.loop = v.playsInline = true; v.poster = src.poster; v.src = src.src;
+    v.setAttribute('aria-label', src.getAttribute('aria-label') || '');
+    v.addEventListener('loadeddata', () => lbBox.classList.remove('loading'), {once:true});
+    v.addEventListener('click', e => { if (v.controls) e.stopPropagation(); });
+    lbBox.append(v); src.pause(); lbSource = src;
+    if (lbCalm.matches) v.controls = true;
+    else v.play().catch(e => { if (e.name === 'NotAllowedError') v.controls = true; });
+  }
+  function openLb(s){
+    lbOpen++; lbBox.replaceChildren(); lbBox.removeAttribute('style'); lbBox.classList.add('loading');
+    if ($('video', s)) lbVideo(s); else lbImage(s, lbOpen);
+    lbCap.textContent = s.dataset.cap || ''; lb.classList.add('open');
+  }
+  document.addEventListener('click', e => { const s = e.target.closest('.shot'); if (s) openLb(s); });
+  function closeLb(){
+    lb.classList.remove('open');
+    const v = $('video', lbBox); if (v) v.pause();
+    if (lbSource && !lbCalm.matches) lbSource.play().catch(() => {});
+    lbSource = null;
+  }
   lb.addEventListener('click', closeLb);
 
   /* ---------- Footer: live clock + visitor count-up ---------- */
