@@ -274,16 +274,14 @@
   .proj{display:grid;grid-template-columns:44px 144px 1fr;gap:4px 16px}
   /* Personal projects: a dock of moving app icons (drawn on canvas, see "Project icons" script) */
   .dock{margin-top:56px}
-  .dock-row{position:relative;display:flex;justify-content:space-between;padding:0 14px;--sz:84px}
-  .dock-row::before{content:"";position:absolute;left:0;right:0;bottom:47px;height:108px;border-radius:32px;background:rgba(236,242,250,.62);
-    box-shadow:0 0 0 1px rgba(16,24,40,.07),inset 0 1px 0 rgba(255,255,255,.9),0 14px 30px -16px rgba(16,24,40,.3);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4)}
+  .dock-row{position:relative;display:flex;justify-content:space-between;margin:0 -10px;--sz:84px}
   .ico{position:relative;width:104px;display:flex;flex-direction:column;align-items:center;color:inherit;text-decoration:none;outline:none;-webkit-tap-highlight-color:transparent}
   .ico-tile{position:relative;display:block;width:var(--sz);height:var(--sz);flex:none;transform-origin:50% 100%;transform:translateY(calc(var(--m,0)*-6px)) scale(calc(1 + var(--m,0)*.34));transition:transform .12s linear}
   .ico-tile::before{content:"";position:absolute;inset:1px;border-radius:23.5%;box-shadow:0 1px 2px rgba(16,24,40,.16),0 10px 22px -8px rgba(16,24,40,.38);transition:box-shadow .3s}
   .ico:hover .ico-tile::before{box-shadow:0 2px 4px rgba(16,24,40,.16),0 20px 32px -10px rgba(16,24,40,.45)}
   /* the canvas is larger than the tile so characters can step out of the icon */
   .ico-tile canvas{position:absolute;left:-40%;top:-55%;width:180%;height:160%;pointer-events:none}
-  .ico-txt{display:block;height:35px;margin-top:24px;text-align:center;white-space:nowrap}
+  .ico-txt{display:block;height:35px;margin-top:16px;text-align:center;white-space:nowrap}
   .ico-txt b{display:block;font-weight:600;font-size:13px;line-height:18px;letter-spacing:-.2px;color:var(--ink)}
   .ico-cat{display:grid;justify-items:center;font-family:'Geist Mono',monospace;font-size:11px;line-height:17px;color:var(--muted)}
   .ico-cat>span{grid-area:1/1;transition:opacity .2s,transform .3s var(--ease)}
@@ -291,13 +289,11 @@
   .ico:focus-visible .ico-tile::before{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--ink)}
   @media (hover:hover){.ico:hover .kind{opacity:0;transform:translateY(-5px)}.ico:hover .go{opacity:1;transform:none}}
   .ico:focus-visible .kind{opacity:0}.ico:focus-visible .go{opacity:1;transform:none}
-  html.dark .dock-row::before{background:rgba(255,255,255,.1);box-shadow:0 0 0 1px rgba(255,255,255,.14),inset 0 1px 0 rgba(255,255,255,.14)}
   @media (max-width:640px){
     /* phones: the dock slides sideways */
     .dock{margin:4px -20px 0;padding:50px 20px 6px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scrollbar-width:none}
     .dock::-webkit-scrollbar{display:none}
-    .dock-row{width:max-content;gap:12px;padding:0 10px;--sz:80px}
-    .dock-row::before{height:104px}
+    .dock-row{width:max-content;gap:12px;margin:0 -9px;--sz:80px}
     .ico{flex:none;width:98px;scroll-snap-align:center}
   }
   @media (prefers-reduced-motion:reduce){.ico-tile{transition:none}}
@@ -1450,7 +1446,7 @@ const KAIJU_REX = [
    Every icon is one canvas covering 1.8 x 1.6 tiles (tile at x .4, y .55), so a character can leave the tile.
    Only one icon in a row performs at a time; the others idle. Hover = perform right away. */
 (() => {
-  const V = '8', src = f => `assets/icons/${f}?v=${V}`;
+  const V = '9', src = f => `assets/icons/${f}?v=${V}`;
   const queue = [], img = f => { const i = new Image(); queue.push(() => i.src = src(f)); return i; };   // files load when the dock is near the screen
   const ok = i => i.complete && i.naturalWidth > 0;
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1550,7 +1546,7 @@ const KAIJU_REX = [
       edge(c, r); } };
   }
 
-  /* ---- Anemone Cove: rendered from the game's own anemones (three of its forms) and clownfish; the tentacles reach past the tile ---- */
+  /* ---- Anemone Cove: rendered from the game's own purple anemone and a rounder clownfish; the tentacles reach past the tile ---- */
   const anR = img('anemone-reef.webp');
   function anemone(r) {
     let ph = 78 / 96;
