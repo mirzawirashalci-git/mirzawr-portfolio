@@ -272,35 +272,40 @@
   a.row:hover .logo{transform:scale(1.08) rotate(-4deg)}
 
   .proj{display:grid;grid-template-columns:44px 144px 1fr;gap:4px 16px}
-  /* Personal projects: a dock of moving app icons (drawn on canvas, see "Project icons" script) */
-  .dock{margin-top:44px}
-  .dock-row{position:relative;display:flex;justify-content:space-between;padding:0 14px;--sz:84px}
-  .dock-row::before{content:"";position:absolute;left:0;right:0;bottom:47px;height:108px;border-radius:32px;background:rgba(236,242,250,.62);
-    box-shadow:0 0 0 1px rgba(16,24,40,.07),inset 0 1px 0 rgba(255,255,255,.9),0 14px 30px -16px rgba(16,24,40,.3);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4)}
-  .ico{position:relative;width:104px;display:flex;flex-direction:column;align-items:center;color:inherit;text-decoration:none;outline:none;-webkit-tap-highlight-color:transparent}
-  .ico-tile{position:relative;display:block;width:var(--sz);height:var(--sz);flex:none;transform-origin:50% 100%;transform:translateY(calc(var(--m,0)*-6px)) scale(calc(1 + var(--m,0)*.34));transition:transform .12s linear}
-  .ico-tile::before{content:"";position:absolute;inset:1px;border-radius:23.5%;box-shadow:0 1px 2px rgba(16,24,40,.16),0 10px 22px -8px rgba(16,24,40,.38);transition:box-shadow .3s}
-  .ico:hover .ico-tile::before{box-shadow:0 2px 4px rgba(16,24,40,.16),0 20px 32px -10px rgba(16,24,40,.45)}
-  /* the canvas is larger than the tile so characters can step out of the icon */
-  .ico-tile canvas{position:absolute;left:-15%;top:-30%;width:130%;height:135%;pointer-events:none}
-  .ico-txt{display:block;height:35px;margin-top:24px;text-align:center;white-space:nowrap}
-  .ico-txt b{display:block;font-weight:600;font-size:13px;line-height:18px;letter-spacing:-.2px;color:var(--ink)}
-  .ico-cat{display:grid;justify-items:center;font-family:'Geist Mono',monospace;font-size:11px;line-height:17px;color:var(--muted)}
-  .ico-cat>span{grid-area:1/1;transition:opacity .2s,transform .3s var(--ease)}
-  .ico-cat>.go{opacity:0;transform:translateY(5px);color:var(--ink)}
-  .ico:focus-visible .ico-tile::before{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--ink)}
-  @media (hover:hover){.ico:hover .kind{opacity:0;transform:translateY(-5px)}.ico:hover .go{opacity:1;transform:none}}
-  .ico:focus-visible .kind{opacity:0}.ico:focus-visible .go{opacity:1;transform:none}
-  html.dark .dock-row::before{background:rgba(255,255,255,.1);box-shadow:0 0 0 1px rgba(255,255,255,.14),inset 0 1px 0 rgba(255,255,255,.14)}
-  @media (max-width:640px){
-    /* phones: the dock slides sideways */
-    .dock{margin:10px -20px 0;padding:34px 20px 6px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scrollbar-width:none}
-    .dock::-webkit-scrollbar{display:none}
-    .dock-row{width:max-content;gap:2px;padding:0 10px;--sz:80px}
-    .dock-row::before{height:104px}
-    .ico{flex:none;width:98px;scroll-snap-align:center}
+  /* Personal projects: five free-standing moving objects (drawn on canvas, see "Project objects" script) */
+  .objs{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;margin:26px -40px 0}
+  .obj{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;color:inherit;text-decoration:none;outline:none;-webkit-tap-highlight-color:transparent}
+  .obj-art{display:block;width:var(--w);aspect-ratio:var(--ar);transform:rotate(var(--r,0deg));transition:transform .4s var(--spring)}
+  .obj-art canvas{display:block;width:100%;height:100%;pointer-events:none}
+  .obj:hover{z-index:5}
+  @media (hover:hover){.obj:hover .obj-art{transform:translateY(-6px) rotate(0) scale(1.05)}}
+  .obj-txt{display:block;margin-top:8px;text-align:center;white-space:nowrap}
+  .obj-txt b{display:block;font-weight:600;font-size:14px;line-height:19px;letter-spacing:-.2px;color:var(--ink)}
+  .obj-cat{display:grid;justify-items:center;font-family:'Geist Mono',monospace;font-size:11px;line-height:17px;color:var(--muted)}
+  .obj-cat>span{grid-area:1/1;transition:opacity .2s,transform .3s var(--ease)}
+  .obj-cat>.go{opacity:0;transform:translateY(5px);color:var(--ink)}
+  .obj:focus-visible .obj-txt{border-radius:8px;box-shadow:0 0 0 5px var(--bg),0 0 0 7px var(--ink)}
+  @media (hover:hover){.obj:hover .kind{opacity:0;transform:translateY(-5px)}.obj:hover .go{opacity:1;transform:none}}
+  .obj:focus-visible .kind{opacity:0}.obj:focus-visible .go{opacity:1;transform:none}
+  /* 3 on top, 2 below, each slightly tilted; --ar = the drawing's own proportions */
+  .obj[data-art=mooment]{--w:271px;--ar:120/104;--r:-4deg;margin:0 -22px}
+  .obj[data-art=kaiju]{--w:246px;--ar:72/66;--r:2deg;margin-left:-4px}
+  .obj[data-art=paws]{--w:182px;--ar:72/98;--r:3deg;margin-left:4px}
+  .obj[data-art=smash]{--w:286px;--ar:400/415;--r:-2deg}
+  .obj[data-art=anemone]{--w:270px;--ar:400/415;--r:2deg;margin-left:-6px}
+  .obj[data-art=smash] .obj-txt,.obj[data-art=anemone] .obj-txt{margin-top:-24px}
+  @media (min-width:761px){.objs:not(:has([data-art=anemone])){margin:26px 10px 0}}   /* /upwork has four: 2 + 2 */
+  @media (max-width:760px){
+    .objs{margin:20px -16px 0;row-gap:4px}
+    .objs .obj{margin-left:0;--w:min(48vw,250px)}
+    .objs .obj[data-art=mooment]{--w:min(56vw,290px);margin:0 max(-4.5vw,-23px)}
+    .objs .obj[data-art=paws]{--w:min(46vw,200px);flex-basis:100%}
+    .objs .obj[data-art=smash]{--w:min(50vw,280px)}
+    .objs .obj[data-art=anemone]{--w:min(46vw,260px)}
+    .objs:not(:has([data-art=anemone])) .obj[data-art=paws]{--w:min(38vw,200px);flex-basis:auto}
+    .obj[data-art=smash] .obj-txt,.obj[data-art=anemone] .obj-txt{margin-top:-12px}
   }
-  @media (prefers-reduced-motion:reduce){.ico-tile{transition:none}}
+  @media (prefers-reduced-motion:reduce){.obj-art{transition:none}}
   .proj .desc{font-size:14px;line-height:21.7px;color:var(--muted);text-wrap:balance}
 
   .exp{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,1fr);gap:4px 16px}
@@ -531,28 +536,28 @@
       <h2 class="eyebrow">Personal Projects</h2>
       <p class="lede">Products and small experiments I’ve made over the years alongside AI. Some useful, some playful, all made with care.</p>
     </div>
-    <div class="dock"><div class="dock-row">
-      <a class="ico" data-art="mooment" href="https://mooment.studio" target="_blank" rel="noopener">
-        <span class="ico-tile"><canvas aria-hidden="true"></canvas></span>
-        <span class="ico-txt"><b>Mooment</b><span class="ico-cat"><span class="kind">product</span><span class="go" aria-hidden="true">Visit site ↗</span></span></span>
+    <div class="objs">
+      <a class="obj" data-art="mooment" href="https://mooment.studio" target="_blank" rel="noopener">
+        <span class="obj-art"><canvas aria-hidden="true"></canvas></span>
+        <span class="obj-txt"><b>Mooment</b><span class="obj-cat"><span class="kind">product</span><span class="go" aria-hidden="true">Visit site ↗</span></span></span>
       </a>
-      <a class="ico" data-art="kaiju" href="/kaiju-roar">
-        <span class="ico-tile"><canvas aria-hidden="true"></canvas></span>
-        <span class="ico-txt"><b>Kaiju Roar</b><span class="ico-cat"><span class="kind">game</span><span class="go" aria-hidden="true">Play ↗</span></span></span>
+      <a class="obj" data-art="kaiju" href="/kaiju-roar">
+        <span class="obj-art"><canvas aria-hidden="true"></canvas></span>
+        <span class="obj-txt"><b>Kaiju Roar</b><span class="obj-cat"><span class="kind">game</span><span class="go" aria-hidden="true">Play ↗</span></span></span>
       </a>
-      <a class="ico" data-art="paws" href="/paws-panic">
-        <span class="ico-tile"><canvas aria-hidden="true"></canvas></span>
-        <span class="ico-txt"><b>Paws Panic</b><span class="ico-cat"><span class="kind">game</span><span class="go" aria-hidden="true">Play ↗</span></span></span>
+      <a class="obj" data-art="paws" href="/paws-panic">
+        <span class="obj-art"><canvas aria-hidden="true"></canvas></span>
+        <span class="obj-txt"><b>Paws Panic</b><span class="obj-cat"><span class="kind">game</span><span class="go" aria-hidden="true">Play ↗</span></span></span>
       </a>
-      <a class="ico" data-art="smash" href="/smash-monday">
-        <span class="ico-tile"><canvas aria-hidden="true"></canvas></span>
-        <span class="ico-txt"><b>Smash Monday</b><span class="ico-cat"><span class="kind">3D webgl game</span><span class="go" aria-hidden="true">Play ↗</span></span></span>
+      <a class="obj" data-art="smash" href="/smash-monday">
+        <span class="obj-art"><canvas aria-hidden="true"></canvas></span>
+        <span class="obj-txt"><b>Smash Monday</b><span class="obj-cat"><span class="kind">3D webgl game</span><span class="go" aria-hidden="true">Play ↗</span></span></span>
       </a>
-      <a class="ico" data-art="anemone" href="/anemone-cove">
-        <span class="ico-tile"><canvas aria-hidden="true"></canvas></span>
-        <span class="ico-txt"><b>Anemone Cove</b><span class="ico-cat"><span class="kind">3D webgl game</span><span class="go" aria-hidden="true">Play ↗</span></span></span>
+      <a class="obj" data-art="anemone" href="/anemone-cove">
+        <span class="obj-art"><canvas aria-hidden="true"></canvas></span>
+        <span class="obj-txt"><b>Anemone Cove</b><span class="obj-cat"><span class="kind">3D webgl game</span><span class="go" aria-hidden="true">Play ↗</span></span></span>
       </a>
-    </div></div>
+    </div>
   </section>
 
   <!-- STUDY CASE -->
@@ -1445,143 +1450,114 @@ const KAIJU_REX = [
 "...........#ss.#.#.#..#ss#.#.#..................",
 "............#######...########..................",
 ];
-/* ---------- Project icons ----------
-   Draws the moving icons of the Personal Projects dock.
-   Every icon is one canvas covering 1.3 x 1.35 tiles (tile at x .15, y .3), so a character can leave the tile.
-   Only one icon in a row performs at a time; the others idle. Hover = perform right away. */
+/* ---------- Project objects ----------
+   Draws the five free-standing objects of Personal Projects (no icon box).
+   Each drawing works in its own units (w x h, same proportions as --ar in the CSS).
+   Only one object performs at a time; the others idle. Hover = perform right away. */
 (() => {
-  const V = '1', src = f => `assets/icons/${f}?v=${V}`;
-  const queue = [], img = f => { const i = new Image(); queue.push(() => i.src = src(f)); return i; };   // files load when the dock is near the screen
-  const ok = i => i.complete && i.naturalWidth > 0;
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const SW = 1.3, SH = 1.35, TX = .15, TY = .3, RAD = .235;
-  const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), io = t => t * t * (3 - 2 * t), TAU = Math.PI * 2;
-
-  const tilePath = (c, r = RAD) => { c.beginPath(); c.roundRect(0, 0, 1, 1, r); };
-  const inTile = (c, r, fn) => { c.save(); tilePath(c, r); c.clip(); fn(); c.restore(); };
-  const edge = (c, r) => { c.save(); tilePath(c, r); c.clip(); tilePath(c, r); c.lineWidth = .012; c.strokeStyle = 'rgba(0,0,0,.09)'; c.stroke(); c.restore(); };
-
-  /* pixel icons are drawn on a small art-pixel stage, enlarged without smoothing */
-  const AP = 56, PW = Math.round(AP * SW), PH = Math.round(AP * SH), OX = Math.round(AP * TX), OY = Math.round(AP * TY);
-  const pixelStage = () => { const lo = document.createElement('canvas'); lo.width = PW; lo.height = PH; const hi = document.createElement('canvas'); hi.width = PW * 8; hi.height = PH * 8;
-    const l = lo.getContext('2d'), h = hi.getContext('2d'); h.imageSmoothingEnabled = false;
-    return { l, begin() { l.setTransform(1, 0, 0, 1, 0, 0); l.clearRect(0, 0, PW, PH); l.translate(OX, OY); },
-      put(c) { h.clearRect(0, 0, hi.width, hi.height); h.drawImage(lo, 0, 0, hi.width, hi.height); c.imageSmoothingQuality = 'high'; c.drawImage(hi, -OX / AP, -OY / AP, PW / AP, PH / AP); } }; };
-
-  /* ---- Mooment: the template cards from the site, on a turning carousel ---- */
-  const cards = img('mooment-cards.webp');
-  function mooment(r) {
-    let rot = 0;
-    return { dur: 2.2, draw(c, t, dt, a) {
-      const k = a < 0 ? 0 : Math.sin(Math.PI * clamp(a / this.dur, 0, 1));
-      rot += dt * (.42 + k * 2.6);
-      inTile(c, r, () => { const g = c.createLinearGradient(0, 0, 0, 1); g.addColorStop(0, '#4a66d8'); g.addColorStop(1, '#2c3f96'); c.fillStyle = g; c.fillRect(0, 0, 1, 1);
-        c.strokeStyle = 'rgba(255,255,255,.1)'; c.lineWidth = .005; c.beginPath(); for (let i = 1; i < 6; i++) { c.moveTo(i / 6, 0); c.lineTo(i / 6, 1); c.moveTo(0, i / 6); c.lineTo(1, i / 6); } c.stroke(); });
-      if (ok(cards)) {
-        const n = 5, list = []; for (let i = 0; i < n; i++) { const q = rot + i / n * TAU; list.push([Math.cos(q), q, i]); }
-        list.sort((x, y) => x[0] - y[0]);
-        for (const [z, q, i] of list) {
-          const s = .72 + .28 * (z + 1) / 2, H = .66 * s, W = H * 200 / 284 * Math.max(.05, Math.abs(Math.cos(q * 1)) * .55 + .45);
-          const x = .5 + Math.sin(q) * .37, y = .53 - (z > 0 ? z * z * (.05 + .24 * k) : 0) + Math.sin(t * 1.4 + i) * .008;
-          c.save(); c.translate(x, y); c.rotate(Math.sin(q) * .07); c.beginPath(); c.roundRect(-W / 2, -H / 2, W, H, .03 * s);
-          c.shadowColor = 'rgba(8,16,60,.45)'; c.shadowBlur = c.canvas.width * .03; c.shadowOffsetY = c.canvas.width * .012; c.fillStyle = '#fff'; c.fill(); c.shadowColor = 'transparent';
-          c.clip(); c.imageSmoothingQuality = 'high'; c.drawImage(cards, i * 200 + 1, 1, 198, 282, -W / 2, -H / 2, W, H);
-          c.fillStyle = `rgba(20,30,90,${.5 * (1 - (z + 1) / 2)})`; c.fillRect(-W / 2, -H / 2, W, H); c.restore();
-        } }
-      edge(c, r); } };
-  }
-
-  /* ---- Kaiju Roar: sprites copied from the game ---- */
-  const REX = KAIJU_REX, ROAR = KAIJU_ROAR;
-  const RC = { '#': '#535353', s: '#a6a6a6', l: '#e4e4e4', o: '#fff', h: '#fff' };
+  const V = '1', queue = [];   // bump V when a file in assets/icons changes; files load when the section is near the screen
+  const img = f => { const i = new Image(); queue.push(() => i.src = `assets/icons/${f}?v=${V}`); return i; };
+  const ok = i => i.complete && i.naturalWidth > 0, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), io = t => t * t * (3 - 2 * t);
+  const REX = KAIJU_REX, ROAR = KAIJU_ROAR, RC = { '#': '#535353', s: '#a6a6a6', l: '#e4e4e4', o: '#fff', h: '#fff' };
   const lift = (a, b) => REX.map((r, y) => y < 40 ? r : r.slice(0, a) + (y + 2 < REX.length ? REX[y + 2] : '.'.repeat(r.length)).slice(a, b + 1) + r.slice(b + 1));
   const RUN = [lift(11, 19), lift(20, 29)];
   const sprite = (l, rows, x, y, map) => rows.forEach((r, j) => { for (let i = 0; i < r.length; i++) { const f = map[r[i]]; if (f) { l.fillStyle = f; l.fillRect(x + i, y + j, 1, 1); } } });
-  function kaiju(r) {
-    const P = pixelStage(); let run = 0;
-    return { dur: 1.9, draw(c, t, dt, a) {
-      const l = P.l, charge = a >= 0 && a < .45, roar = a >= .45 && a < 1.45; if (!charge && !roar) run += dt * 26;
-      inTile(c, r, () => { c.fillStyle = '#f1f1f0'; c.fillRect(0, 0, 1, 1);
-        P.begin(); l.fillStyle = '#e0e0df'; const sk = [[2, 13, 9], [14, 22, 7], [23, 9, 11], [38, 18, 8], [49, 12, 10]];
-        for (const [x, h, w] of sk) for (const o of [0, 64]) l.fillRect(Math.floor(((x - run * .25) % 64 + 64) % 64) + o - 12, 50 - h - 8, w, h + 8);
-        l.fillStyle = '#fff'; l.fillRect(0, 50, AP, 10); l.fillStyle = '#535353'; l.fillRect(-1, 50, AP + 2, 1);
-        for (let i = 0; i < 7; i++) { const x = Math.floor(((i * 11 - run) % 70 + 70) % 70) - 6; l.fillStyle = i % 2 ? '#9a9a9a' : '#c4c4c4'; l.fillRect(x, 52 + i % 3, 2 + i % 2, 1); }
-        P.put(c); });
-      P.begin();
-      const jx = charge ? (Math.floor(t * 30) % 2) : 0, fr = Math.floor(run / 6) % 2;
-      if (roar) {
-        const e = (a - .45), R = e * 46; l.fillStyle = '#535353';
-        for (let k = 0; k < 4; k++) { const q = R - k * 6; if (q < 5 || q > 34) continue; for (let i = -9; i <= 9; i++) { if (k % 2 && i % 2) continue; const an = i * .1 - .12; l.globalAlpha = clamp(1.25 - q / 34, 0, 1); l.fillRect(Math.round(44 + Math.cos(an) * q), Math.round(13 + Math.sin(an) * q), 2, 2); } }
-        l.globalAlpha = 1; sprite(l, ROAR, 3 + (Math.floor(t * 24) % 2), 5, RC);
-      } else sprite(l, charge ? REX : RUN[fr], 5 + jx, 5 + (charge ? 1 : 0), RC);
-      P.put(c); edge(c, r); } };
+
+  /* soft shadow on the surface */
+  const shade = (c, x, y, rx, ry, a) => { c.save(); c.translate(x, y); c.scale(rx, ry); const g = c.createRadialGradient(0, 0, 0, 0, 0, 1); g.addColorStop(0, `rgba(30,38,60,${a})`); g.addColorStop(.55, `rgba(30,38,60,${a * .42})`); g.addColorStop(1, 'rgba(30,38,60,0)'); c.fillStyle = g; c.beginPath(); c.arc(0, 0, 1, 0, 7); c.fill(); c.restore(); };
+  const stage = (w, h) => { const lo = document.createElement('canvas'); lo.width = w; lo.height = h; const hi = document.createElement('canvas'); hi.width = w * 8; hi.height = h * 8; const l = lo.getContext('2d'), H = hi.getContext('2d'); H.imageSmoothingEnabled = false;
+    return { l, begin() { l.clearRect(0, 0, w, h); }, put(c) { H.clearRect(0, 0, hi.width, hi.height); H.drawImage(lo, 0, 0, hi.width, hi.height); c.imageSmoothingQuality = 'high'; c.drawImage(hi, 0, 0, w, h); } }; };
+
+  /* Mooment: a hand of real template cards; the front card moves to the back */
+  const cards = img('mooment-cards.webp');
+  function mooment() {
+    const order = [2, 1, 0]; let moved = false;
+    return { w: 120, h: 104, dur: 1.5, draw(c, t, dt, a) {
+      const p = a < 0 ? 0 : clamp(a / 1.3, 0, 1), spread = Math.sin(Math.PI * p); if (p < .5) moved = false; if (p >= .5 && !moved) { order.unshift(order.pop()); moved = true; }
+      shade(c, 62, 92, 44, 9, .34);
+      const slot = i => [[-15, -13, -2], [13, 9, -3], [0, -3, 3]][i];
+      order.forEach((id, i) => {
+        let [r, x, y] = slot(i);
+        if (p > 0) { const from = p < .5 ? null : (i + 2) % 3;           // where this card was before the shuffle
+          const k = io(p < .5 ? p * 2 : (p - .5) * 2);
+          if (p < .5) { if (i === 2) { r += 19 * k; x += 27 * k; y -= 8 * k; } else { r -= 3 * k; } }
+          else if (i === 0) { r = 22 + (r - 22) * k; x = 27 + (x - 27) * k; y = -5 + (y + 5) * k; }
+          else { const o = slot(i - 1); r = o[0] - 3 + (r - o[0] + 3) * k; x = o[1] + (x - o[1]) * k; y = o[2] + (y - o[2]) * k; } }
+        const W = 51, H = 72.4, f = Math.sin(t * 1.1 + i * .9);
+        c.save(); c.translate(60 + x, 50 + y + f * .7); c.rotate((r + f * 1.1) * Math.PI / 180);
+        c.beginPath(); c.roundRect(-W / 2, -H / 2, W, H, 3.2); const k = c.canvas.width / 120; c.shadowColor = 'rgba(20,28,60,.34)'; c.shadowBlur = 5 * k; c.shadowOffsetY = 2.4 * k; c.fillStyle = '#fff'; c.fill(); c.shadowColor = 'transparent'; c.clip();
+        c.imageSmoothingQuality = 'high'; if (ok(cards)) c.drawImage(cards, id * 200 + 1, 1, 198, 282, -W / 2, -H / 2, W, H);
+        const s = ((t * .22 + i * .3) % 1) * 3 - 1, g = c.createLinearGradient(-W / 2 + W * (s - .5), -H / 2, -W / 2 + W * (s + .4), H / 2);   // foil sheen
+        g.addColorStop(0, 'rgba(165,255,200,0)'); g.addColorStop(.35, 'rgba(165,255,200,.12)'); g.addColorStop(.5, 'rgba(255,255,255,.22)'); g.addColorStop(.65, 'rgba(255,175,225,.12)'); g.addColorStop(1, 'rgba(255,200,160,0)'); c.fillStyle = g; c.fillRect(-W / 2, -H / 2, W, H);
+        c.restore(); }); } };
   }
 
-  /* ---- Paws Panic: the black cat and brick roofs from the game ---- */
+  /* Kaiju Roar: walks on a strip of road, then roars */
+  function kaiju() {
+    const P = stage(72, 66); let run = 0;
+    return { w: 72, h: 66, dur: 1.9, draw(c, t, dt, a) {
+      const l = P.l, charge = a >= 0 && a < .45, roar = a >= .45 && a < 1.45; if (!charge && !roar) run += dt * 26;
+      shade(c, 33, 61.5, 27, 4, .3); P.begin();
+      l.fillStyle = '#535353'; l.fillRect(6, 59, 52, 1);
+      for (let i = 0; i < 6; i++) { const x = Math.floor(((i * 9 - run) % 54 + 54) % 54) + 5; l.fillStyle = i % 2 ? '#8d8d8d' : '#b9b9b9'; if (x > 6 && x < 55) l.fillRect(x, 61 + i % 2, 2 + i % 2, 1); }
+      if (roar) { const R = (a - .45) * 40; l.fillStyle = '#535353';
+        for (let k = 0; k < 4; k++) { const q = R - k * 5; if (q < 4 || q > 22) continue; for (let i = -8; i <= 8; i++) { if (k % 2 && i % 2) continue; const an = i * .11 - .1; l.globalAlpha = clamp(1.3 - q / 22, 0, 1); l.fillRect(Math.round(49 + Math.cos(an) * q), Math.round(23 + Math.sin(an) * q), 1, 2); } }
+        l.globalAlpha = 1; sprite(l, ROAR, 7 + (Math.floor(t * 24) % 2), 14, RC);
+      } else sprite(l, charge ? REX : RUN[Math.floor(run / 6) % 2], 9 + (charge ? Math.floor(t * 30) % 2 : 0), 14, RC);
+      P.put(c); } };
+  }
+
+  /* Paws Panic: the black cat jumping on its own rooftop */
   const cat = img('paws-cat.png');
-  function paws(r) {
-    const P = pixelStage(), STEP = 52, G = 45; let dist = 0, base = 0, was = false;
-    const roof = (l, x) => { const w = 36, y = G; l.fillStyle = '#d5d5d5'; l.fillRect(x, y + 7, w, 30); l.fillStyle = '#bdbdbd'; l.fillRect(x + w - 7, y + 4, 7, 30);
-      for (let j = 0; j < 7; j++) { const x0 = x + 3 - Math.floor(j / 2), x1 = x + w - 6 + Math.floor(j * .9); l.fillStyle = j % 3 === 2 ? '#73361d' : '#994d2c'; l.fillRect(x0, y + j, x1 - x0, 1); l.fillStyle = j ? '#b8653f' : '#c97a52'; if (j % 3 === 0) for (let i = x0 + (j % 2 ? 2 : 0); i < x1; i += 4) l.fillRect(i, y + j, j ? 2 : 4, 1); }
-      l.fillStyle = '#2e2e2e'; l.fillRect(x, y + 7, w - 6, 1); l.fillRect(x, y + 7, 1, 30); l.fillRect(x + w, y + 7, 1, 30); l.fillRect(x + w - 7, y + 7, 1, 30); };
-    return { dur: 1.7, draw(c, t, dt, a) {
-      const l = P.l, CR = .42, JT = .72, on = a >= 0; if (on && !was) base = dist; was = on;
-      const p = on ? clamp((a - CR) / JT, 0, 1) : 0; if (on) dist = base + STEP * p;
-      const H = p > 0 && p < 1 ? Math.sin(Math.PI * p) * 27 : 0;
+  function paws() {
+    const P = stage(72, 98), G = 56, L = 9, W = 50;
+    const house = l => { const R = L + W;
+      l.fillStyle = '#d5d5d5'; l.fillRect(L, G + 11, W - 9, 27); l.fillStyle = '#bdbdbd'; for (let i = 0; i < 9; i++) l.fillRect(R - 9 + i, G + 11 - i, 1, 27 + i);
+      for (let j = 0; j < 11; j++) { const x0 = L + 5 - Math.floor(j / 2), x1 = R - Math.floor(j * .9) + (j ? 0 : -1); l.fillStyle = j % 3 === 2 ? '#73361d' : '#994d2c'; l.fillRect(x0, G + j, x1 - x0, 1); if (j % 3 === 0) { l.fillStyle = j ? '#b8653f' : '#cf8158'; for (let i = x0 + (j % 2 ? 2 : 0); i < x1 - 1; i += 4) l.fillRect(i, G + j, j ? 2 : 4, 1); } }
+      l.fillStyle = '#2e2e2e'; l.fillRect(L, G + 11, W - 9, 1); l.fillRect(L, G + 11, 1, 27); l.fillRect(R - 9, G + 11, 1, 27); l.fillRect(R - 1, G + 3, 1, 35); l.fillRect(L, G + 37, W, 1);
+      for (const x of [L + 5, L + 17, L + 29]) for (const y of [G + 15, G + 27]) { l.fillStyle = '#808080'; l.fillRect(x, y, 8, 8); l.fillStyle = '#5e5e5e'; l.fillRect(x + 1, y + 1, 6, 6); l.fillStyle = '#808080'; l.fillRect(x + 1, y + 4, 6, 1); l.fillRect(x + 4, y + 1, 1, 3); l.fillStyle = '#bdbdbd'; l.fillRect(x - 1, y + 8, 10, 1); } };
+    return { w: 72, h: 98, dur: 1.6, draw(c, t, dt, a) {
+      const l = P.l, CR = .42, JT = .7, on = a >= 0, p = on ? clamp((a - CR) / JT, 0, 1) : 0, H = p > 0 && p < 1 ? Math.sin(Math.PI * p) * 19 : 0;
       let row = 0, f = Math.floor(t * 1000 / 150) % 8;
       if (on && a < CR) { row = 1; f = Math.floor(t * 9) % 8; } else if (p > 0 && p < 1) { if (p < .5) { row = 2; f = p < .1 ? 1 : p < .28 ? 2 : 3; } else { row = 3; f = p < .66 ? 0 : p < .84 ? 1 : 2; } } else if (on && a < CR + JT + .2) { row = 4; f = a < CR + JT + .1 ? 0 : 1; }
-      inTile(c, r, () => { const g = c.createLinearGradient(0, 0, 0, 1); g.addColorStop(0, '#ffc94d'); g.addColorStop(1, '#ffe9b0'); c.fillStyle = g; c.fillRect(0, 0, 1, 1);
-        P.begin(); l.fillStyle = 'rgba(190,120,20,.17)'; for (const [x, h, w] of [[0, 24, 10], [13, 34, 9], [25, 19, 13], [41, 40, 8], [52, 27, 9]]) for (const o of [0, 66]) l.fillRect(Math.floor(((x - dist * .3) % 66 + 66) % 66) + o - 12, AP - h, w, h);
-        const s = ((dist % STEP) + STEP) % STEP; for (let i = -1; i < 3; i++) roof(l, Math.round(10 + i * STEP - s));
-        P.put(c); });
-      if (ok(cat)) { P.begin(); if (H < 6) { l.fillStyle = 'rgba(0,0,0,.22)'; l.fillRect(17, G, 20, 1); } l.drawImage(cat, f * 80, row * 80, 80, 80, -10, Math.round(G - 66 - H), 80, 80); P.put(c); }
-      edge(c, r); } };
+      shade(c, 36, 94, 31, 4.5, .32); P.begin(); house(l);
+      l.fillStyle = `rgba(0,0,0,${H > 5 ? .16 : .32})`; l.fillRect(H > 5 ? 26 : 23, G, H > 5 ? 14 : 20, 1);
+      if (ok(cat)) l.drawImage(cat, f * 80, row * 80, 80, 80, -5, Math.round(G - 66 - H), 80, 80);
+      P.put(c); } };
   }
 
-  /* ---- Smash Monday: rendered from the game's own 3D iMac and hammer ---- */
-  const smT = img('smash-tile.webp'), smP = img('smash-pop.webp');
-  function smash(r) {
-    return { dur: 2.1, draw(c, t, dt, a) {
-      const f = a < 0 ? 0 : Math.min(29, Math.floor(a * 20)), back = a > 1.75 ? io(clamp((a - 1.75) / .35, 0, 1)) : 0;
-      const T = i => c.drawImage(smT, i % 6 * 272, Math.floor(i / 6) * 272, 272, 272, 0, 0, 1, 1);
-      c.imageSmoothingQuality = 'high';
-      inTile(c, r, () => { c.fillStyle = '#dc6a55'; c.fillRect(0, 0, 1, 1); if (!ok(smT)) return; T(f); if (back) { c.globalAlpha = back; T(0); c.globalAlpha = 1; } });
-      if (ok(smP)) { const w = a < 0 ? Math.sin(t * 2.1) * .045 : 0; c.save(); c.translate(1.02, .5); c.rotate(w); c.translate(-1.02, -.5); c.drawImage(smP, f % 6 * 354, Math.floor(f / 6) * 367, 354, 367, -TX, -TY, SW, SH); c.restore(); }
-      edge(c, r); } };
+  /* 3D objects: rendered from the games' own models, transparent background */
+  const FW = 400, FH = 415, smI = img('smash-object.webp'), anI = img('anemone-object.webp');
+  const frame = (c, im, f, n) => c.drawImage(im, f % n * FW, Math.floor(f / n) * FH, FW, FH, 0, 0, FW, FH);
+  function smash() {
+    return { w: FW, h: FH, dur: 2.2, draw(c, t, dt, a) {
+      const f = a < 0 ? 0 : Math.min(29, Math.floor(a * 20)), back = a > 1.8 ? io(clamp((a - 1.8) / .35, 0, 1)) : 0; c.imageSmoothingQuality = 'high';
+      shade(c, 185, 303, 130, 20, .36); if (!ok(smI)) return;
+      c.globalAlpha = 1 - back; frame(c, smI, f, 6); if (back) { c.globalAlpha = back; frame(c, smI, 0, 6); } c.globalAlpha = 1; } };
+  }
+  function anemone() {
+    let ph = .75;
+    return { w: FW, h: FH, dur: 3.2, draw(c, t, dt, a) {
+      const k = a < 0 ? 0 : Math.sin(Math.PI * clamp(a / this.dur, 0, 1)); ph = (ph + dt * (.2 + .16 * k)) % 1; c.imageSmoothingQuality = 'high';
+      shade(c, 200, 362, 140, 26, .38); if (ok(anI)) frame(c, anI, Math.floor(ph * 60) % 60, 10); } };
   }
 
-  /* ---- Anemone Cove: rendered from the game's own clownfish and anemone ---- */
-  const anT = img('anemone-tile.webp'), anP = img('anemone-pop.webp');
-  function anemone(r) {
-    let ph = 78 / 96;
-    return { dur: 3.2, draw(c, t, dt, a) {
-      const k = a < 0 ? 0 : Math.sin(Math.PI * clamp(a / this.dur, 0, 1)); ph = (ph + dt * (.15 + .16 * k)) % 1;
-      const f = Math.floor(ph * 96) % 96, X = f % 12, Y = Math.floor(f / 12); c.imageSmoothingQuality = 'high';
-      if (ok(anP)) { const q = 1 / 272, w = 103 * q, h = 220 * q, y = -TY + 30 * q; for (const s of [0, 1]) c.drawImage(anP, X * 206 + s * 103, Y * 220, 103, 220, s ? 1 + TX - w : -TX, y, w, h); }
-      inTile(c, r, () => { c.fillStyle = '#1c97ac'; c.fillRect(0, 0, 1, 1); if (ok(anT)) c.drawImage(anT, X * 272, Y * 272, 272, 272, 0, 0, 1, 1); });
-      edge(c, r); } };
-  }
-
-  const ART = { mooment, kaiju, paws, smash, anemone }, box = document.querySelector('.dock-row'); if (!box) return;
-  const items = [...box.querySelectorAll('.ico')].map(a => {
-    const it = { a, tile: a.querySelector('.ico-tile'), cv: a.querySelector('canvas'), art: ART[a.dataset.art](RAD), at: -1, hover: false };
+  const ART = { mooment, kaiju, paws, smash, anemone }, box = document.querySelector('.objs'); if (!box) return;
+  const items = [...box.querySelectorAll('.obj')].map(a => {
+    const it = { a, el: a.querySelector('.obj-art'), cv: a.querySelector('canvas'), art: ART[a.dataset.art](), at: -1, hover: false };
     if (calm) return it;
     a.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { it.hover = true; if (it.at < 0) it.at = 0; } });
     a.addEventListener('pointerleave', () => { it.hover = false; });
     a.addEventListener('focus', () => { if (a.matches(':focus-visible') && it.at < 0) it.at = 0; });
     return it; });
-  if (!calm) {   // neighbours grow with the distance to the cursor
-    box.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; for (const it of items) { const b = it.a.getBoundingClientRect(), d = Math.abs(e.clientX - b.left - b.width / 2) / 150; it.tile.style.setProperty('--m', d < 1 ? (Math.cos(d * Math.PI) + 1) / 2 : 0); it.a.style.zIndex = d < .5 ? 2 : 1; } });
-    box.addEventListener('pointerleave', () => items.forEach(it => it.tile.style.setProperty('--m', 0)));
-  }
   const paint = (it, t, dt) => {
-    const w = it.tile.offsetWidth; if (!w) return;
-    const px = Math.round(w * SW * Math.min(devicePixelRatio || 1, 2) * 1.34);
-    if (it.cv.width !== px) { it.cv.width = px; it.cv.height = Math.round(px * SH / SW); }
-    const c = it.cv.getContext('2d'), k = px / SW; c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, it.cv.width, it.cv.height); c.setTransform(k, 0, 0, k, TX * k, TY * k);
+    const w = it.el.offsetWidth; if (!w) return;
+    const px = Math.round(w * Math.min(devicePixelRatio || 1, 2) * 1.08), k = px / it.art.w;
+    if (it.cv.width !== px) { it.cv.width = px; it.cv.height = Math.round(k * it.art.h); }
+    const c = it.cv.getContext('2d'); c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, px, it.cv.height); c.setTransform(k, 0, 0, k, 0, 0);
     it.art.draw(c, t, dt, it.at);
   };
-  /* only one icon performs at a time; hovering makes an icon perform right away */
   let raf = 0, last = 0, next = .8, turn = 0;
   const loop = now => {
     raf = requestAnimationFrame(loop); const dt = Math.max(0, Math.min(.05, (now - last) / 1000)), t = now / 1000; last = now;
@@ -1589,7 +1565,7 @@ const KAIJU_REX = [
     for (const it of items) { if (it.at >= 0 && (it.at += dt) > it.art.dur) it.at = it.hover ? 0 : -1; paint(it, t, dt); }
   };
   const still = () => items.forEach(it => paint(it, 0, 0));
-  if (calm) { [cards, cat, smT, smP, anT, anP].forEach(i => i.addEventListener('load', still)); addEventListener('resize', still); }
+  if (calm) { [cards, cat, smI, anI].forEach(i => i.addEventListener('load', still)); addEventListener('resize', still); }
   new IntersectionObserver(es => {
     const seen = es[es.length - 1].isIntersecting; if (seen) queue.splice(0).forEach(f => f());
     if (calm) { if (seen) still(); return; }
