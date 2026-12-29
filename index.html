@@ -1450,7 +1450,7 @@ const KAIJU_REX = [
    Every icon is one canvas covering 1.8 x 1.6 tiles (tile at x .4, y .55), so a character can leave the tile.
    Only one icon in a row performs at a time; the others idle. Hover = perform right away. */
 (() => {
-  const V = '5', src = f => `assets/icons/${f}?v=${V}`;
+  const V = '6', src = f => `assets/icons/${f}?v=${V}`;
   const queue = [], img = f => { const i = new Image(); queue.push(() => i.src = src(f)); return i; };   // files load when the dock is near the screen
   const ok = i => i.complete && i.naturalWidth > 0;
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1545,7 +1545,7 @@ const KAIJU_REX = [
       const f = a < 0 ? 0 : Math.min(29, Math.floor(a * 20)), back = a > 1.75 ? io(clamp((a - 1.75) / .35, 0, 1)) : 0;
       const T = i => c.drawImage(smT, i % 6 * 272, Math.floor(i / 6) * 272, 272, 272, 0, 0, 1, 1);
       c.imageSmoothingQuality = 'high';
-      inTile(c, r, () => { c.fillStyle = '#79aad0'; c.fillRect(0, 0, 1, 1); if (!ok(smT)) return; T(f); if (back) { c.globalAlpha = back; T(0); c.globalAlpha = 1; } });
+      inTile(c, r, () => { c.fillStyle = '#ebebea'; c.fillRect(0, 0, 1, 1); if (!ok(smT)) return; T(f); if (back) { c.globalAlpha = back; T(0); c.globalAlpha = 1; } });
       if (ok(smP)) { const w = a < 0 ? Math.sin(t * 2.1) * .045 : 0; c.save(); c.translate(1.02, .5); c.rotate(w); c.translate(-1.02, -.5); c.drawImage(smP, f % 6 * 354, Math.floor(f / 6) * 367, 354, 367, -.15, -.3, 1.3, 1.35); c.restore(); }
       edge(c, r); } };
   }
@@ -1559,7 +1559,7 @@ const KAIJU_REX = [
       const f = Math.floor(ph * 96) % 96, X = f % 12, Y = Math.floor(f / 12);
       inTile(c, r, () => { const g = c.createLinearGradient(0, 0, 0, 1); g.addColorStop(0, '#3fcdd6'); g.addColorStop(1, '#0a6e96'); c.fillStyle = g; c.fillRect(0, 0, 1, 1); });
       edge(c, r); if (!ok(anR)) return;
-      c.save(); tilePath(c, r); c.rect(-TX, -TY, SW, TY + .75); c.clip();   // free on top and at the sides, held by the tile at the bottom
+      c.save(); tilePath(c, r); c.rect(-TX, -TY, SW, TY + .85); c.clip();   // free on top and at the sides, held by the tile at the bottom
       c.imageSmoothingQuality = 'high'; c.drawImage(anR, X * 360, Y * 312, 360, 312, -75 / 340, -.25, 490 / 340, 1.25); c.restore(); } };
   }
 
