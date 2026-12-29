@@ -1570,7 +1570,7 @@ const KAIJU_REX = [
   /* only one icon performs at a time; hovering makes an icon perform right away */
   let raf = 0, last = 0, next = .8, turn = 0;
   const loop = now => {
-    raf = requestAnimationFrame(loop); const dt = Math.min(.05, (now - last) / 1000), t = now / 1000; last = now;
+    raf = requestAnimationFrame(loop); const dt = Math.max(0, Math.min(.05, (now - last) / 1000)), t = now / 1000; last = now;
     if (!items.some(i => i.at >= 0 || i.hover) && (next -= dt) <= 0) { items[turn++ % items.length].at = 0; next = .7; }
     for (const it of items) { if (it.at >= 0 && (it.at += dt) > it.art.dur) it.at = it.hover ? 0 : -1; paint(it, t, dt); }
   };
