@@ -297,7 +297,7 @@
     /* phones: the dock slides sideways */
     .dock{margin:4px -20px 0;padding:50px 20px 6px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scrollbar-width:none}
     .dock::-webkit-scrollbar{display:none}
-    .dock-row{width:max-content;gap:2px;padding:0 10px;--sz:80px}
+    .dock-row{width:max-content;gap:8px;padding:0 10px;--sz:80px}
     .dock-row::before{height:104px}
     .ico{flex:none;width:98px;scroll-snap-align:center}
   }
@@ -1436,7 +1436,7 @@ const KAIJU_REX = [
    Every icon is one canvas covering 1.8 x 1.6 tiles (tile at x .4, y .55), so a character can leave the tile.
    Only one icon in a row performs at a time; the others idle. Hover = perform right away. */
 (() => {
-  const V = '3', src = f => `assets/icons/${f}?v=${V}`;
+  const V = '5', src = f => `assets/icons/${f}?v=${V}`;
   const queue = [], img = f => { const i = new Image(); queue.push(() => i.src = src(f)); return i; };   // files load when the dock is near the screen
   const ok = i => i.complete && i.naturalWidth > 0;
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1536,16 +1536,17 @@ const KAIJU_REX = [
       edge(c, r); } };
   }
 
-  /* ---- Anemone Cove: rendered from the game's own clownfish and anemone ---- */
-  const anT = img('anemone-tile.webp'), anP = img('anemone-pop.webp');
+  /* ---- Anemone Cove: rendered from the game's own anemone and clownfish; the tentacles reach past the tile ---- */
+  const anR = img('anemone-reef.webp');
   function anemone(r) {
     let ph = 78 / 96;
     return { dur: 3.2, draw(c, t, dt, a) {
       const k = a < 0 ? 0 : Math.sin(Math.PI * clamp(a / this.dur, 0, 1)); ph = (ph + dt * (.15 + .16 * k)) % 1;
-      const f = Math.floor(ph * 96) % 96, X = f % 12, Y = Math.floor(f / 12); c.imageSmoothingQuality = 'high';
-      if (ok(anP)) { const q = 1 / 272, w = 103 * q, h = 220 * q, y = -.3 + 30 * q; for (const s of [0, 1]) c.drawImage(anP, X * 206 + s * 103, Y * 220, 103, 220, s ? 1.15 - w : -.15, y, w, h); }
-      inTile(c, r, () => { c.fillStyle = '#1c97ac'; c.fillRect(0, 0, 1, 1); if (ok(anT)) c.drawImage(anT, X * 272, Y * 272, 272, 272, 0, 0, 1, 1); });
-      edge(c, r); } };
+      const f = Math.floor(ph * 96) % 96, X = f % 12, Y = Math.floor(f / 12);
+      inTile(c, r, () => { const g = c.createLinearGradient(0, 0, 0, 1); g.addColorStop(0, '#3fcdd6'); g.addColorStop(1, '#0a6e96'); c.fillStyle = g; c.fillRect(0, 0, 1, 1); });
+      edge(c, r); if (!ok(anR)) return;
+      c.save(); tilePath(c, r); c.rect(-TX, -TY, SW, TY + .75); c.clip();   // free on top and at the sides, held by the tile at the bottom
+      c.imageSmoothingQuality = 'high'; c.drawImage(anR, X * 360, Y * 312, 360, 312, -75 / 340, -.25, 490 / 340, 1.25); c.restore(); } };
   }
 
   const ART = { mooment, kaiju, paws, smash, anemone }, box = document.querySelector('.dock-row'); if (!box) return;
@@ -1576,7 +1577,7 @@ const KAIJU_REX = [
     for (const it of items) { if (it.at >= 0 && (it.at += dt) > it.art.dur) it.at = it.hover ? 0 : -1; paint(it, t, dt); }
   };
   const still = () => items.forEach(it => paint(it, 0, 0));
-  if (calm) { [cards, cat, smT, smP, anT, anP].forEach(i => i.addEventListener('load', still)); addEventListener('resize', still); }
+  if (calm) { [cards, cat, smT, smP, anR].forEach(i => i.addEventListener('load', still)); addEventListener('resize', still); }
   new IntersectionObserver(es => {
     const seen = es[es.length - 1].isIntersecting; if (seen) queue.splice(0).forEach(f => f());
     if (calm) { if (seen) still(); return; }
