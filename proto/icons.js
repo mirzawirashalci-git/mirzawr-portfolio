@@ -124,7 +124,7 @@
   const groups = [];
   document.querySelectorAll('.pv > div').forEach(box => {
     const layout = box.className, items = P.map(([name, kind, href, go, make], i) => {
-      const a = document.createElement('a'); a.className = 'ico' + (layout === 'home-grid' && !i ? ' big' : ''); a.href = href; if (/^http/.test(href)) { a.target = '_blank'; a.rel = 'noopener'; }
+      const a = document.createElement('a'); a.className = 'ico' + (layout === 'home-grid' && !i ? ' big' : ''); a.href = (href[0] === '/' ? window.PROTO_BASE || '' : '') + href; if (/^http/.test(a.getAttribute('href'))) { a.target = '_blank'; a.rel = 'noopener'; }
       a.innerHTML = `<span class="ico-tile"><canvas aria-hidden="true"></canvas></span><span class="ico-txt"><b>${name}</b><span class="ico-cat"><span class="kind">${kind}</span><span class="go" aria-hidden="true">${go} ↗</span></span></span>`;
       box.append(a); const big = a.classList.contains('big');
       const it = { a, tile: a.firstChild, cv: a.querySelector('canvas'), art: make(big ? .14 : RAD), at: -1, hover: false, i };
@@ -161,7 +161,7 @@
 
   /* ---- version switcher (prototype only) ---- */
   const root = document.documentElement, bar = document.createElement('div'); bar.className = 'pv-bar'; bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', 'Versi prototype');
-  const set = v => { root.dataset.pv = v; bar.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v)); const u = new URL(location); u.searchParams.set('v', v); history.replaceState(history.state, '', u); dispatchEvent(new Event('pvchange')); };
+  const set = v => { root.dataset.pv = v; bar.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === v)); try { const u = new URL(location); u.searchParams.set('v', v); history.replaceState(history.state, '', u); } catch (e) {} dispatchEvent(new Event('pvchange')); };
   [['a', 'A · Dock'], ['b', 'B · Widget'], ['c', 'C · Lepas']].forEach(([v, n]) => { const b = document.createElement('button'); b.type = 'button'; b.dataset.v = v; b.textContent = n; b.onclick = () => set(v); bar.append(b); });
   document.body.append(bar); const q = new URLSearchParams(location.search).get('v'); set(['a', 'b', 'c'].includes(q) ? q : 'a');
 })();
