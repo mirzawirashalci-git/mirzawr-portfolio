@@ -272,47 +272,31 @@
   a.row:hover .logo{transform:scale(1.08) rotate(-4deg)}
 
   .proj{display:grid;grid-template-columns:44px 144px 1fr;gap:4px 16px}
-  .pgrid{display:flex;justify-content:flex-start;margin-left:-5.29px;align-items:center;gap:16px;padding-top:20px}
-  /* cards overlap a little; the hovered one comes to the front and lifts */
-  @media (min-width:561px){
-    /* 3 cards per row (5 cards: 3 on top, 2 below) */
-    .pgrid{gap:0;zoom:var(--pfit,1);flex-wrap:wrap;width:580px;row-gap:18px}
-    .pgrid .pcard:nth-child(3n){margin-right:0}
-    .pgrid .pcard{margin-right:-15px;z-index:1;transition:opacity .7s var(--ease),filter .7s var(--ease),transform .25s cubic-bezier(.2,.8,.2,1)}
-    .pgrid .pcard:last-child{margin-right:0}
-    /* a little untidy, like cards dropped on a table */
-    .pgrid .pcard.in{transform:translateY(var(--dy,0)) rotate(var(--rot,0))}
-    .pgrid .pcard:nth-child(4n+1){--rot:-2.2deg;--dy:6px}
-    .pgrid .pcard:nth-child(4n+2){--rot:1.6deg;--dy:-4px}
-    .pgrid .pcard:nth-child(4n+3){--rot:-1deg;--dy:8px}
-    .pgrid .pcard:nth-child(4n+4){--rot:2.4deg;--dy:-2px}
-    .pgrid .pcard.in:hover,.pgrid .pcard.in:focus-visible{z-index:5;transform:translateY(-8px) rotate(0) scale(1.04)}
+  /* Personal projects: a dock of moving app icons (drawn on canvas, see "Project icons" script) */
+  .dock{margin-top:56px}
+  .dock-row{position:relative;display:flex;justify-content:space-between;margin:0 -10px;--sz:84px}
+  .ico{position:relative;width:104px;display:flex;flex-direction:column;align-items:center;color:inherit;text-decoration:none;outline:none;-webkit-tap-highlight-color:transparent}
+  .ico-tile{position:relative;display:block;width:var(--sz);height:var(--sz);flex:none;transform-origin:50% 100%;transform:translateY(calc(var(--m,0)*-6px)) scale(calc(1 + var(--m,0)*.34));transition:transform .12s linear}
+  .ico-tile::before{content:"";position:absolute;inset:1px;border-radius:23.5%;box-shadow:0 1px 2px rgba(16,24,40,.16),0 10px 22px -8px rgba(16,24,40,.38);transition:box-shadow .3s}
+  .ico:hover .ico-tile::before{box-shadow:0 2px 4px rgba(16,24,40,.16),0 20px 32px -10px rgba(16,24,40,.45)}
+  /* the canvas is larger than the tile so characters can step out of the icon */
+  .ico-tile canvas{position:absolute;left:-40%;top:-55%;width:180%;height:160%;pointer-events:none}
+  .ico-txt{display:block;height:35px;margin-top:16px;text-align:center;white-space:nowrap}
+  .ico-txt b{display:block;font-weight:600;font-size:13px;line-height:18px;letter-spacing:-.2px;color:var(--ink)}
+  .ico-cat{display:grid;justify-items:center;font-family:'Geist Mono',monospace;font-size:11px;line-height:17px;color:var(--muted)}
+  .ico-cat>span{grid-area:1/1;transition:opacity .2s,transform .3s var(--ease)}
+  .ico-cat>.go{opacity:0;transform:translateY(5px);color:var(--ink)}
+  .ico:focus-visible .ico-tile::before{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--ink)}
+  @media (hover:hover){.ico:hover .kind{opacity:0;transform:translateY(-5px)}.ico:hover .go{opacity:1;transform:none}}
+  .ico:focus-visible .kind{opacity:0}.ico:focus-visible .go{opacity:1;transform:none}
+  @media (max-width:640px){
+    /* phones: the dock slides sideways */
+    .dock{margin:4px -20px 0;padding:50px 20px 6px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scrollbar-width:none}
+    .dock::-webkit-scrollbar{display:none}
+    .dock-row{width:max-content;gap:12px;margin:0 -9px;--sz:80px}
+    .ico{flex:none;width:98px;scroll-snap-align:center}
   }
-  
-  .pcard{position:relative;display:block;width:202.71px;height:278.96px;padding:5.29px;border-radius:10px;background:rgba(255,255,255,.03);perspective:1200px;color:inherit;text-decoration:none;outline:none;flex:none}
-  .pcard::before{content:"";position:absolute;left:12.15px;top:3px;width:178.39px;height:2px;border-radius:2px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.15),rgba(255,255,255,0))}
-  .pc{position:relative;width:192px;height:268px;border-radius:9.22px;overflow:hidden;background:linear-gradient(159.49deg,#f5f2eb 7.7%,#e3ddd1 92.3%);box-shadow:0 0 0 1px rgba(0,0,0,.25),0 3px 8px -3px rgba(0,0,0,.65);color:#1d1b17;isolation:isolate;transition:transform .5s var(--spring),box-shadow .3s}
-  .pc::before{content:"";position:absolute;inset:4.5px;border:.5px solid rgba(29,27,23,.18);border-radius:5.76px;pointer-events:none}
-  .pc-head{position:absolute;left:11.64px;top:9.52px;width:171px;display:flex;align-items:center;gap:2px}
-  .pc-logo{display:grid;place-items:center;width:18px;height:18px;flex:none}
-  .pc-logo img{width:14.73px;height:14.73px;border-radius:3.27px;box-shadow:0 0 0 .2px rgba(30,29,27,.1);object-fit:cover}
-  .pc-head b{flex:1;min-width:0;font-weight:600;font-size:16px;line-height:18.56px;letter-spacing:-.53px;white-space:nowrap;overflow:hidden}
-  .pc .arrow{flex:none}
-  .pc-media{position:absolute;left:9.5px;top:33.34px;width:173px;height:160px;border-radius:4.23px;overflow:hidden;background:#0d0e11}
-  .pc-media::after{content:"";position:absolute;inset:0;border-radius:inherit;opacity:.1;background:radial-gradient(closest-side,rgba(0,0,0,.1) 12%,rgba(0,0,0,.15) 20%,rgba(0,0,0,.25) 120%);pointer-events:none}
-  .pc-media video{display:block;width:100%;height:100%;object-fit:cover}
-  .pc-media.fit{background:#fff}
-  .pc-shine{position:absolute;inset:4.5px;border-radius:5.76px;pointer-events:none;opacity:0;transition:opacity .3s;
-    background:linear-gradient(115deg,rgba(165,255,122,0) 20%,rgba(165,255,122,.32) 35%,rgba(255,161,160,.32) 45%,rgba(188,233,236,.38) 55%,rgba(245,242,174,.38) 65%,rgba(245,242,174,0) 80%);background-size:250% 250%;background-repeat:no-repeat}
-  .pcard:hover .pc-shine{opacity:1}
-  .pc-media{z-index:1}
-  .pc-media.fit video{object-fit:contain}
-  .pc-desc{position:absolute;left:12.5px;top:198.52px;width:167px;margin:0;font-size:9.8px;line-height:12.74px;text-wrap:pretty}
-  .pc-foot{position:absolute;left:9.5px;top:253.52px;width:173px;padding:0 2.69px;color:rgba(29,27,23,.7);font-family:'Geist Mono',monospace;font-weight:500;font-size:5.96px;letter-spacing:.12px;white-space:nowrap}
-  .pcard:hover .pc{box-shadow:0 0 0 1px rgba(0,0,0,.25),0 14px 24px -10px rgba(0,0,0,.45)}
-  .pcard:hover .arrow{transform:translate(2px,-2px)}
-  .pcard:focus-visible .pc{box-shadow:0 0 0 2px var(--ink-3),0 3px 8px -3px rgba(0,0,0,.65)}
-  html.dark .pc .arrow path{stroke:#32302E}
+  @media (prefers-reduced-motion:reduce){.ico-tile{transition:none}}
   .proj .desc{font-size:14px;line-height:21.7px;color:var(--muted);text-wrap:balance}
 
   .exp{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,1fr);gap:4px 16px}
@@ -461,14 +445,6 @@
 
   @media (max-width:560px){
     .proj{grid-template-columns:44px 1fr}
-    .pgrid{flex-wrap:wrap;justify-content:center;gap:12px;margin-left:0}
-    .pcard{zoom:1.3}
-    /* tilted a little, like the desktop cards dropped on a table */
-    .pgrid .pcard.in{transform:translateX(var(--mx,0)) rotate(var(--rot,0))}
-    .pgrid .pcard:nth-child(4n+1){--rot:-2.2deg;--mx:-6px}
-    .pgrid .pcard:nth-child(4n+2){--rot:1.6deg;--mx:6px}
-    .pgrid .pcard:nth-child(4n+3){--rot:-1deg;--mx:-4px}
-    .pgrid .pcard:nth-child(4n+4){--rot:2.4deg;--mx:5px}
     .exp{column-gap:14px}
     .proj .desc{grid-column:2}
     .debto{flex-direction:column}
@@ -551,53 +527,28 @@
       <h2 class="eyebrow">Personal Projects</h2>
       <p class="lede">Products and small experiments I’ve made over the years alongside AI. Some useful, some playful, all made with care.</p>
     </div>
-    <div class="pgrid">
-      <a class="pcard reveal" href="https://mooment.studio" target="_blank" rel="noopener">
-        <div class="pc">
-          <div class="pc-shine"></div>
-          <div class="pc-head"><span class="pc-logo"><img src="assets/proj-mooment.webp" alt="" width="15" height="15"></span><b>Mooment</b><svg class="arrow" viewBox="0 0 16 16" fill="none"><g opacity="0.6"><path d="M4.60577 11.4267L11.394 4.63846M11.3642 10.3251L11.394 4.63846L5.70736 4.66824" stroke="#32302E" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></g></svg></div>
-          <div class="pc-media fit"><video src="assets/proj-mooment.mp4" poster="assets/proj-mooment-poster.webp" muted loop playsinline preload="none" aria-label="Preview of Mooment: browsing card templates and opening the editor"></video></div>
-          <p class="pc-desc">Create an exclusive template card for your memories</p>
-          <div class="pc-foot">mooment.studio</div>
-        </div>
+    <div class="dock"><div class="dock-row">
+      <a class="ico" data-art="mooment" href="https://mooment.studio" target="_blank" rel="noopener">
+        <span class="ico-tile"><canvas aria-hidden="true"></canvas></span>
+        <span class="ico-txt"><b>Mooment</b><span class="ico-cat"><span class="kind">product</span><span class="go" aria-hidden="true">Visit site ↗</span></span></span>
       </a>
-      <a class="pcard reveal" href="/kaiju-roar">
-        <div class="pc">
-          <div class="pc-shine"></div>
-          <div class="pc-head"><span class="pc-logo"><img src="assets/proj-kaiju.webp" alt="" width="15" height="15"></span><b>Kaiju Roar</b><svg class="arrow" viewBox="0 0 16 16" fill="none"><g opacity="0.6"><path d="M4.60577 11.4267L11.394 4.63846M11.3642 10.3251L11.394 4.63846L5.70736 4.66824" stroke="#32302E" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></g></svg></div>
-          <div class="pc-media"><video src="assets/proj-kaiju-v3.mp4" poster="assets/proj-kaiju-v3-poster.webp" muted loop playsinline preload="none" aria-label="Gameplay of Kaiju Roar: the kaiju jumps and roars through a city"></video></div>
-          <p class="pc-desc">Pixel hypercasual game</p>
-          <div class="pc-foot">game</div>
-        </div>
+      <a class="ico" data-art="kaiju" href="/kaiju-roar">
+        <span class="ico-tile"><canvas aria-hidden="true"></canvas></span>
+        <span class="ico-txt"><b>Kaiju Roar</b><span class="ico-cat"><span class="kind">game</span><span class="go" aria-hidden="true">Play ↗</span></span></span>
       </a>
-      <a class="pcard reveal" href="/paws-panic">
-        <div class="pc">
-          <div class="pc-shine"></div>
-          <div class="pc-head"><span class="pc-logo"><img src="assets/proj-paws-panic.webp" alt="" width="15" height="15"></span><b>Paws Panic</b><svg class="arrow" viewBox="0 0 16 16" fill="none"><g opacity="0.6"><path d="M4.60577 11.4267L11.394 4.63846M11.3642 10.3251L11.394 4.63846L5.70736 4.66824" stroke="#32302E" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></g></svg></div>
-          <div class="pc-media"><video src="assets/proj-paws-panic.mp4" poster="assets/proj-paws-panic-poster.webp" muted loop playsinline preload="none" aria-label="Gameplay of Paws Panic: a black cat hops from rooftop to rooftop, landing perfect jumps and grabbing a ledge"></video></div>
-          <p class="pc-desc">Inspired by my pet cat, tests your reflexes as a panicked cat leaps from rooftop to rooftop.</p>
-          <div class="pc-foot">game</div>
-        </div>
+      <a class="ico" data-art="paws" href="/paws-panic">
+        <span class="ico-tile"><canvas aria-hidden="true"></canvas></span>
+        <span class="ico-txt"><b>Paws Panic</b><span class="ico-cat"><span class="kind">game</span><span class="go" aria-hidden="true">Play ↗</span></span></span>
       </a>
-      <a class="pcard reveal" href="/smash-monday">
-        <div class="pc">
-          <div class="pc-shine"></div>
-          <div class="pc-head"><span class="pc-logo"><img src="assets/proj-smash-monday.webp" alt="" width="15" height="15"></span><b>Smash Monday</b><svg class="arrow" viewBox="0 0 16 16" fill="none"><g opacity="0.6"><path d="M4.60577 11.4267L11.394 4.63846M11.3642 10.3251L11.394 4.63846L5.70736 4.66824" stroke="#32302E" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></g></svg></div>
-          <div class="pc-media"><video src="assets/proj-smash-monday.mp4" poster="assets/proj-smash-monday-poster.webp" muted loop playsinline preload="none" aria-label="Gameplay of Smash Monday: a hammer cracks the iMac, a bat smashes the laptop and mug, a rock flies and a torch sets the calendar on fire"></video></div>
-          <p class="pc-desc">The ultimate stress-relief game until Monday feels a little less personal.</p>
-          <div class="pc-foot">3D webgl game</div>
-        </div>
+      <a class="ico" data-art="smash" href="/smash-monday">
+        <span class="ico-tile"><canvas aria-hidden="true"></canvas></span>
+        <span class="ico-txt"><b>Smash Monday</b><span class="ico-cat"><span class="kind">3D webgl game</span><span class="go" aria-hidden="true">Play ↗</span></span></span>
       </a>
-      <a class="pcard reveal" href="/anemone-cove">
-        <div class="pc">
-          <div class="pc-shine"></div>
-          <div class="pc-head"><span class="pc-logo"><img src="assets/proj-anemone-cove.webp" alt="" width="15" height="15"></span><b>Anemone Cove</b><svg class="arrow" viewBox="0 0 16 16" fill="none"><g opacity="0.6"><path d="M4.60577 11.4267L11.394 4.63846M11.3642 10.3251L11.394 4.63846L5.70736 4.66824" stroke="#32302E" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></g></svg></div>
-          <div class="pc-media"><video src="assets/proj-anemone-cove.mp4" poster="assets/proj-anemone-cove-poster.webp" muted loop playsinline preload="none" aria-label="Gameplay of Anemone Cove: a clownfish parent swims through a reef, gathering its little fry and leading them home to the anemone"></video></div>
-          <p class="pc-desc">A cozy 3D game: play as a clownfish parent gathering your little fry and guiding them home to the anemone.</p>
-          <div class="pc-foot">3D webgl game</div>
-        </div>
+      <a class="ico" data-art="anemone" href="/anemone-cove">
+        <span class="ico-tile"><canvas aria-hidden="true"></canvas></span>
+        <span class="ico-txt"><b>Anemone Cove</b><span class="ico-cat"><span class="kind">3D webgl game</span><span class="go" aria-hidden="true">Play ↗</span></span></span>
       </a>
-    </div>
+    </div></div>
   </section>
 
   <!-- STUDY CASE -->
@@ -828,27 +779,10 @@
   /* ---------- Reveal on scroll ---------- */
   const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), {rootMargin:'0px 0px -8% 0px'});
   // project thumbnails: play only while on screen; keep the still poster for reduced motion
-  const pvids = $$('.pc-media video, .wvid video');
+  const pvids = $$('.wvid video');
   if (pvids.length && !matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window){
     const vio = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting){ v.preload = 'auto'; const p = v.play(); if (p) p.catch(()=>{}); } else v.pause(); }), {threshold:.25});
     pvids.forEach(v => vio.observe(v));
-    $$('.pcard').forEach(a => {
-      const c = $('.pc', a), sh = $('.pc-shine', a);
-      a.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const r = a.getBoundingClientRect(); const x = (e.clientX - r.left)/r.width - .5, y = (e.clientY - r.top)/r.height - .5;
-        c.style.transition = 'transform .1s'; c.style.transform = `rotateY(${x*16}deg) rotateX(${-y*16}deg) translateY(-4px)`; const k = v => Math.min(100, Math.max(0, 50 + v*120)); sh.style.backgroundPosition = `${k(x)}% ${k(y)}%`; });
-      a.addEventListener('pointerleave', () => { c.style.transition = ''; c.style.transform = ''; });
-    });
-  }
-  /* project cards: full size, may run wider than the column; only shrink if the row would leave the screen */
-  const pgrid = $('.pgrid');
-  if (pgrid) {
-    const fitCards = () => {
-      if (matchMedia('(max-width:560px)').matches) { pgrid.style.removeProperty('--pfit'); return; }
-      const n = Math.min(3, pgrid.children.length), need = n * 202.71 - (n - 1) * 15 - 5.29;
-      const room = document.documentElement.clientWidth - pgrid.parentElement.getBoundingClientRect().left - 16;
-      pgrid.style.setProperty('--pfit', Math.min(1, room / need).toFixed(3));
-    };
-    fitCards(); addEventListener('resize', fitCards);
   }
   const observe = () => $$('.reveal:not(.in)').forEach((el,i) => { el.style.transitionDelay = (Math.min(i,6)*50)+'ms'; io.observe(el); });
 
@@ -1406,6 +1340,259 @@ void main(){
   /* show the fish right away near the intro so visitors notice it */
   setTimeout(() => el.classList.add('on'), 1200);
   requestAnimationFrame(loop);
+})();
+</script>
+<script>
+/* kaiju sprites, copied from kaiju-roar.html */
+const KAIJU_REX = [
+"...........................#................",
+"...........................##...............",
+"...........................#s#..............",
+"............................####.###........",
+"...........................#oooo##ss#.......",
+"..........................#oosssoo#######...",
+".........................#soos##soooooooo#..",
+"........................#soooo.#oooooos#oo#.",
+"........................#soooooooooooooooo#.",
+".......................#ssoooooooooooooooo#.",
+".......................#sooooooooooooooooo#.",
+".......................#ssoooooooooooooooo#.",
+".......................#ssoooooooooooooooo#.",
+"....................#..#sooooos###########..",
+"................#...##.#sso#oooooooooooo#...",
+"................##..#o##soos#ooooooooo##....",
+"................#s#.#o#soooos########.......",
+"................#so#oo#sooooss#.............",
+"............#...#ooo##ssooooolll#...........",
+"............##..#so#sssssoooohl#............",
+"............#o#.#o#sssoossooohh#............",
+"............#so###sssooooooohhh#............",
+"...#........#so#ssssssoooooohhh#............",
+"#..##...#...#o#ssssoossooo#ohhh#............",
+"##.#o#..##..##ssosssoos#oo#hhhh####.........",
+"#s#soo#.#o#.#sssoosssoos#o####h#sss#........",
+"#s##soo#soo#sooosooosooo#ooooo####s#........",
+"#sss##soo##ooosoosoooooos####o#..###........",
+"#ssooo###oooosooooo#ooooohll###.............",
+".#ssoooooooossoooooo#ooohhhhll#.............",
+".#lssooooooo#sooooooo#ohhhhhh#..............",
+"..#lsssoooos#sooooooo#hhhhhhl#..............",
+"...#lsssssss#sooooooo#hhhhhl#...............",
+"....#lllssss#ssoooooo#lhhhl##...............",
+".....###llll#ssoooooo#llll#s#...............",
+"........##lll#ssooooo#lll#ss#...............",
+"..........####ssoooo#ll##sss#...............",
+".............#soooos####ssss#...............",
+"............#ssooss#..#ssss#................",
+"...........#sssss##..#ssss#.................",
+"...........#sos#....#sss#...................",
+"...........#sos#....#sss#...................",
+"...........#soo#.....#sso#..................",
+"...........#ssoo##...#ssoo##................",
+"...........#ss#ooo#..#sssooo#...............",
+"...........#ss.#.#.#..#ss#.#.#..............",
+"............#######...########..............",
+], KAIJU_ROAR = [
+"................................................",
+"................................................",
+"................................................",
+"................................................",
+"................................#...............",
+"................................##..............",
+"................................#s#.............",
+".................................####.###...###.",
+"................................#oooo##ss###ooo#",
+"...............................#oosssoo###ooo#o#",
+"..............................#soos##sooooooooo#",
+".............................#soooo.#oooooooooo#",
+".............................#soooooooooooooooo#",
+"............................#ssoooooooooooooo##.",
+"............................#sooooooooooooo##o..",
+"............................#ssooooooooo###o##..",
+"............................#ssooooooo###o####..",
+".........................#..#sooooos###o######..",
+".....................#...##.#sso#ooo##o#######..",
+".....................##..#o##soos#oooo##o#####..",
+".....................#s#.#o#soooos##ooso##o###..",
+"....................#so#oo#sooooss####sso##o#...",
+"...#...........##..#so#sssssoooohl#....#####....",
+"#..##...#......#o#.#o#sssoossooohh#.............",
+"##.#o#..##.....#so###sssooooooohhh#.............",
+"#s#soo#.#o#...#o#ssssoossooo#ohhh#..............",
+"#s##soo#so##..##ssosssoos#oo#hhhh####...........",
+"#sss##soo##o#.#sssoosssoos#o####h#sss#..........",
+"#ssooo###osoo#sooosooosooo#ooooo####s#..........",
+".#ssoooooooooosooooo#ooooohll###................",
+".#lssoooooooossoooooo#ooohhhhll#................",
+"..#lsssoooooo#sooooooo#ohhhhhh#.................",
+"...#lsssssss#sooooooo#hhhhhl#...................",
+"....#lllssss#ssoooooo#lhhhl##...................",
+".....###llll#ssoooooo#llll#s#...................",
+"........##lll#ssooooo#lll#ss#...................",
+"..........####ssoooo#ll##sss#...................",
+".............#soooos####ssss#...................",
+"............#ssooss#..#ssss#....................",
+"...........#sssss##..#ssss#.....................",
+"...........#sos#....#sss#.......................",
+"...........#sos#....#sss#.......................",
+"...........#soo#.....#sso#......................",
+"...........#ssoo##...#ssoo##....................",
+"...........#ss#ooo#..#sssooo#...................",
+"...........#ss.#.#.#..#ss#.#.#..................",
+"............#######...########..................",
+];
+/* ---------- Project icons ----------
+   Draws the moving icons of the Personal Projects dock.
+   Every icon is one canvas covering 1.8 x 1.6 tiles (tile at x .4, y .55), so a character can leave the tile.
+   Only one icon in a row performs at a time; the others idle. Hover = perform right away. */
+(() => {
+  const V = '9', src = f => `assets/icons/${f}?v=${V}`;
+  const queue = [], img = f => { const i = new Image(); queue.push(() => i.src = src(f)); return i; };   // files load when the dock is near the screen
+  const ok = i => i.complete && i.naturalWidth > 0;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const SW = 1.8, SH = 1.6, TX = .4, TY = .55, RAD = .235;
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), io = t => t * t * (3 - 2 * t), TAU = Math.PI * 2;
+
+  const tilePath = (c, r = RAD) => { c.beginPath(); c.roundRect(0, 0, 1, 1, r); };
+  const inTile = (c, r, fn) => { c.save(); tilePath(c, r); c.clip(); fn(); c.restore(); };
+  const edge = (c, r) => { c.save(); tilePath(c, r); c.clip(); tilePath(c, r); c.lineWidth = .012; c.strokeStyle = 'rgba(0,0,0,.09)'; c.stroke(); c.restore(); };
+
+  /* pixel icons are drawn on a small art-pixel stage, enlarged without smoothing */
+  const AP = 56, PW = Math.round(AP * SW), PH = Math.round(AP * SH), OX = Math.round(AP * TX), OY = Math.round(AP * TY);
+  const pixelStage = () => { const lo = document.createElement('canvas'); lo.width = PW; lo.height = PH; const hi = document.createElement('canvas'); hi.width = PW * 8; hi.height = PH * 8;
+    const l = lo.getContext('2d'), h = hi.getContext('2d'); h.imageSmoothingEnabled = false;
+    return { l, begin() { l.setTransform(1, 0, 0, 1, 0, 0); l.clearRect(0, 0, PW, PH); l.translate(OX, OY); },
+      put(c) { h.clearRect(0, 0, hi.width, hi.height); h.drawImage(lo, 0, 0, hi.width, hi.height); c.imageSmoothingQuality = 'high'; c.drawImage(hi, -OX / AP, -OY / AP, PW / AP, PH / AP); } }; };
+
+  /* ---- Mooment: the template cards from the site, on a turning carousel ---- */
+  const cards = img('mooment-cards.webp');
+  function mooment(r) {
+    let rot = 0;
+    return { dur: 2.2, draw(c, t, dt, a) {
+      const k = a < 0 ? 0 : Math.sin(Math.PI * clamp(a / this.dur, 0, 1));
+      rot += dt * (.42 + k * 2.6);
+      inTile(c, r, () => { const g = c.createLinearGradient(0, 0, 0, 1); g.addColorStop(0, '#4a66d8'); g.addColorStop(1, '#2c3f96'); c.fillStyle = g; c.fillRect(0, 0, 1, 1);
+        c.strokeStyle = 'rgba(255,255,255,.1)'; c.lineWidth = .005; c.beginPath(); for (let i = 1; i < 6; i++) { c.moveTo(i / 6, 0); c.lineTo(i / 6, 1); c.moveTo(0, i / 6); c.lineTo(1, i / 6); } c.stroke(); });
+      if (ok(cards)) {
+        const n = 5, list = []; for (let i = 0; i < n; i++) { const q = rot + i / n * TAU; list.push([Math.cos(q), q, i]); }
+        list.sort((x, y) => x[0] - y[0]);
+        for (const [z, q, i] of list) {
+          const s = .72 + .28 * (z + 1) / 2, H = .7 * s, W = H * 200 / 284 * Math.max(.05, Math.abs(Math.cos(q * 1)) * .55 + .45);
+          const x = .5 + Math.sin(q) * .37, y = .5 - (z > 0 ? z * z * (.26 + .16 * k) : 0) + Math.sin(t * 1.4 + i) * .008;
+          c.save(); c.translate(x, y); c.rotate(Math.sin(q) * .07); c.beginPath(); c.roundRect(-W / 2, -H / 2, W, H, .03 * s);
+          c.shadowColor = 'rgba(8,16,60,.45)'; c.shadowBlur = c.canvas.width * .03; c.shadowOffsetY = c.canvas.width * .012; c.fillStyle = '#fff'; c.fill(); c.shadowColor = 'transparent';
+          c.clip(); c.imageSmoothingQuality = 'high'; c.drawImage(cards, i * 200 + 1, 1, 198, 282, -W / 2, -H / 2, W, H);
+          c.fillStyle = `rgba(20,30,90,${.5 * (1 - (z + 1) / 2)})`; c.fillRect(-W / 2, -H / 2, W, H); c.restore();
+        } }
+      edge(c, r); } };
+  }
+
+  /* ---- Kaiju Roar: sprites copied from the game ---- */
+  const REX = KAIJU_REX, ROAR = KAIJU_ROAR;
+  const RC = { '#': '#535353', s: '#a6a6a6', l: '#e4e4e4', o: '#fff', h: '#fff' };
+  const lift = (a, b) => REX.map((r, y) => y < 40 ? r : r.slice(0, a) + (y + 2 < REX.length ? REX[y + 2] : '.'.repeat(r.length)).slice(a, b + 1) + r.slice(b + 1));
+  const RUN = [lift(11, 19), lift(20, 29)];
+  const sprite = (l, rows, x, y, map) => rows.forEach((r, j) => { for (let i = 0; i < r.length; i++) { const f = map[r[i]]; if (f) { l.fillStyle = f; l.fillRect(x + i, y + j, 1, 1); } } });
+  function kaiju(r) {
+    const P = pixelStage(); let run = 0;
+    return { dur: 1.9, draw(c, t, dt, a) {
+      const l = P.l, charge = a >= 0 && a < .45, roar = a >= .45 && a < 1.45; if (!charge && !roar) run += dt * 26;
+      inTile(c, r, () => { c.fillStyle = '#f1f1f0'; c.fillRect(0, 0, 1, 1);
+        P.begin(); l.fillStyle = '#e0e0df'; const sk = [[2, 13, 9], [14, 22, 7], [23, 9, 11], [38, 18, 8], [49, 12, 10]];
+        for (const [x, h, w] of sk) for (const o of [0, 64]) l.fillRect(Math.floor(((x - run * .25) % 64 + 64) % 64) + o - 12, 50 - h - 8, w, h + 8);
+        l.fillStyle = '#fff'; l.fillRect(0, 50, AP, 10); l.fillStyle = '#535353'; l.fillRect(-1, 50, AP + 2, 1);
+        for (let i = 0; i < 7; i++) { const x = Math.floor(((i * 11 - run) % 70 + 70) % 70) - 6; l.fillStyle = i % 2 ? '#9a9a9a' : '#c4c4c4'; l.fillRect(x, 52 + i % 3, 2 + i % 2, 1); }
+        P.put(c); });
+      P.begin();
+      const jx = charge ? (Math.floor(t * 30) % 2) : 0, fr = Math.floor(run / 6) % 2;
+      if (roar) {
+        const e = (a - .45), R = e * 46; l.fillStyle = '#535353';
+        for (let k = 0; k < 4; k++) { const q = R - k * 6; if (q < 5 || q > 26) continue; for (let i = -7; i <= 7; i++) { if (k % 2 && i % 2) continue; const an = i * .11 - .12; l.globalAlpha = clamp(1.25 - q / 26, 0, 1); l.fillRect(Math.round(47 + Math.cos(an) * q), Math.round(20 + Math.sin(an) * q), 2, 2); } }
+        l.globalAlpha = 1; sprite(l, ROAR, 3 + (Math.floor(t * 24) % 2), 5, RC);
+      } else sprite(l, charge ? REX : RUN[fr], 5 + jx, 5 + (charge ? 1 : 0), RC);
+      P.put(c); edge(c, r); } };
+  }
+
+  /* ---- Paws Panic: the black cat and brick roofs from the game ---- */
+  const cat = img('paws-cat.png');
+  function paws(r) {
+    const P = pixelStage(), STEP = 52, G = 45; let dist = 0, base = 0, was = false;
+    const roof = (l, x) => { const w = 36, y = G; l.fillStyle = '#d5d5d5'; l.fillRect(x, y + 7, w, 30); l.fillStyle = '#bdbdbd'; l.fillRect(x + w - 7, y + 4, 7, 30);
+      for (let j = 0; j < 7; j++) { const x0 = x + 3 - Math.floor(j / 2), x1 = x + w - 6 + Math.floor(j * .9); l.fillStyle = j % 3 === 2 ? '#73361d' : '#994d2c'; l.fillRect(x0, y + j, x1 - x0, 1); l.fillStyle = j ? '#b8653f' : '#c97a52'; if (j % 3 === 0) for (let i = x0 + (j % 2 ? 2 : 0); i < x1; i += 4) l.fillRect(i, y + j, j ? 2 : 4, 1); }
+      l.fillStyle = '#2e2e2e'; l.fillRect(x, y + 7, w - 6, 1); l.fillRect(x, y + 7, 1, 30); l.fillRect(x + w, y + 7, 1, 30); l.fillRect(x + w - 7, y + 7, 1, 30); };
+    return { dur: 1.7, draw(c, t, dt, a) {
+      const l = P.l, CR = .42, JT = .72, on = a >= 0; if (on && !was) base = dist; was = on;
+      const p = on ? clamp((a - CR) / JT, 0, 1) : 0; if (on) dist = base + STEP * p;
+      const H = p > 0 && p < 1 ? Math.sin(Math.PI * p) * 21 : 0;
+      let row = 0, f = Math.floor(t * 1000 / 150) % 8;
+      if (on && a < CR) { row = 1; f = Math.floor(t * 9) % 8; } else if (p > 0 && p < 1) { if (p < .5) { row = 2; f = p < .1 ? 1 : p < .28 ? 2 : 3; } else { row = 3; f = p < .66 ? 0 : p < .84 ? 1 : 2; } } else if (on && a < CR + JT + .2) { row = 4; f = a < CR + JT + .1 ? 0 : 1; }
+      inTile(c, r, () => { const g = c.createLinearGradient(0, 0, 0, 1); g.addColorStop(0, '#ffc94d'); g.addColorStop(1, '#ffe9b0'); c.fillStyle = g; c.fillRect(0, 0, 1, 1);
+        P.begin(); l.fillStyle = 'rgba(190,120,20,.17)'; for (const [x, h, w] of [[0, 24, 10], [13, 34, 9], [25, 19, 13], [41, 40, 8], [52, 27, 9]]) for (const o of [0, 66]) l.fillRect(Math.floor(((x - dist * .3) % 66 + 66) % 66) + o - 12, AP - h, w, h);
+        const s = ((dist % STEP) + STEP) % STEP; for (let i = -1; i < 3; i++) roof(l, Math.round(10 + i * STEP - s));
+        P.put(c); });
+      if (ok(cat)) { P.begin(); if (H < 6) { l.fillStyle = 'rgba(0,0,0,.22)'; l.fillRect(17, G, 20, 1); } l.drawImage(cat, f * 80, row * 80, 80, 80, -10, Math.round(G - 66 - H), 80, 80); P.put(c); }
+      edge(c, r); } };
+  }
+
+  /* ---- Smash Monday: rendered from the game's own 3D iMac and hammer ---- */
+  const smT = img('smash-tile.webp'), smP = img('smash-pop.webp');
+  function smash(r) {
+    return { dur: 2.1, draw(c, t, dt, a) {
+      const f = a < 0 ? 0 : Math.min(29, Math.floor(a * 20)), back = a > 1.75 ? io(clamp((a - 1.75) / .35, 0, 1)) : 0;
+      const T = i => c.drawImage(smT, i % 6 * 272, Math.floor(i / 6) * 272, 272, 272, 0, 0, 1, 1);
+      c.imageSmoothingQuality = 'high';
+      inTile(c, r, () => { c.fillStyle = '#ebebea'; c.fillRect(0, 0, 1, 1); if (!ok(smT)) return; T(f); if (back) { c.globalAlpha = back; T(0); c.globalAlpha = 1; } });
+      if (ok(smP)) { const w = a < 0 ? Math.sin(t * 2.1) * .045 : 0; c.save(); c.translate(1.02, .5); c.rotate(w); c.translate(-1.02, -.5); c.drawImage(smP, f % 6 * 354, Math.floor(f / 6) * 367, 354, 367, -.15, -.3, 1.3, 1.35); c.restore(); }
+      edge(c, r); } };
+  }
+
+  /* ---- Anemone Cove: rendered from the game's own purple anemone and a rounder clownfish; the tentacles reach past the tile ---- */
+  const anR = img('anemone-reef.webp');
+  function anemone(r) {
+    let ph = 78 / 96;
+    return { dur: 3.2, draw(c, t, dt, a) {
+      const k = a < 0 ? 0 : Math.sin(Math.PI * clamp(a / this.dur, 0, 1)); ph = (ph + dt * (.15 + .16 * k)) % 1;
+      const f = Math.floor(ph * 96) % 96, X = f % 12, Y = Math.floor(f / 12);
+      inTile(c, r, () => { const g = c.createLinearGradient(0, 0, 0, 1); g.addColorStop(0, '#3fcdd6'); g.addColorStop(1, '#0a6e96'); c.fillStyle = g; c.fillRect(0, 0, 1, 1); });
+      edge(c, r); if (!ok(anR)) return;
+      c.imageSmoothingQuality = 'high'; c.drawImage(anR, X * 382, Y * 312 + 2, 382, 310, -90 / 340, -.242, 520 / 340, 1.242);   // skip 2px so the frame above never shows
+    } };
+  }
+
+  const ART = { mooment, kaiju, paws, smash, anemone }, box = document.querySelector('.dock-row'); if (!box) return;
+  const items = [...box.querySelectorAll('.ico')].map(a => {
+    const it = { a, tile: a.querySelector('.ico-tile'), cv: a.querySelector('canvas'), art: ART[a.dataset.art](RAD), at: -1, hover: false };
+    if (calm) return it;
+    a.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { it.hover = true; if (it.at < 0) it.at = 0; } });
+    a.addEventListener('pointerleave', () => { it.hover = false; });
+    a.addEventListener('focus', () => { if (a.matches(':focus-visible') && it.at < 0) it.at = 0; });
+    return it; });
+  if (!calm) {   // neighbours grow with the distance to the cursor
+    box.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; for (const it of items) { const b = it.a.getBoundingClientRect(), d = Math.abs(e.clientX - b.left - b.width / 2) / 150; it.tile.style.setProperty('--m', d < 1 ? (Math.cos(d * Math.PI) + 1) / 2 : 0); it.near = d < .5; } });
+    box.addEventListener('pointerleave', () => items.forEach(it => { it.near = false; it.tile.style.setProperty('--m', 0); }));
+  }
+  const paint = (it, t, dt) => {
+    it.a.style.zIndex = it.hover || it.near ? 3 : it.at >= 0 ? 2 : 1;   // whoever performs is on top
+    const w = it.tile.offsetWidth; if (!w) return;
+    const px = Math.round(w * SW * Math.min(devicePixelRatio || 1, 2) * 1.34);
+    if (it.cv.width !== px) { it.cv.width = px; it.cv.height = Math.round(px * SH / SW); }
+    const c = it.cv.getContext('2d'), k = px / SW; c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, it.cv.width, it.cv.height); c.setTransform(k, 0, 0, k, TX * k, TY * k);
+    it.art.draw(c, t, dt, it.at);
+  };
+  /* only one icon performs at a time; hovering makes an icon perform right away */
+  let raf = 0, last = 0, next = .8, turn = 0;
+  const loop = now => {
+    raf = requestAnimationFrame(loop); const dt = Math.max(0, Math.min(.05, (now - last) / 1000)), t = now / 1000; last = now;
+    if (!items.some(i => i.at >= 0 || i.hover) && (next -= dt) <= 0) { items[turn++ % items.length].at = 0; next = .7; }
+    for (const it of items) { if (it.at >= 0 && (it.at += dt) > it.art.dur) it.at = it.hover ? 0 : -1; paint(it, t, dt); }
+  };
+  const still = () => items.forEach(it => paint(it, 0, 0));
+  if (calm) { [cards, cat, smT, smP, anR].forEach(i => i.addEventListener('load', still)); addEventListener('resize', still); }
+  new IntersectionObserver(es => {
+    const seen = es[es.length - 1].isIntersecting; if (seen) queue.splice(0).forEach(f => f());
+    if (calm) { if (seen) still(); return; }
+    cancelAnimationFrame(raf); if (seen) { last = performance.now(); raf = requestAnimationFrame(loop); }
+  }, { rootMargin: '200px' }).observe(box);
 })();
 </script>
 </body>
