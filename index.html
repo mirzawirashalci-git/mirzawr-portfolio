@@ -273,10 +273,10 @@
 
   .proj{display:grid;grid-template-columns:44px 144px 1fr;gap:4px 16px}
   /* Personal projects: a dock of moving app icons (drawn on canvas, see "Project icons" script) */
-  .dock{margin-top:56px}
+  .dock{margin-top:32px}
   .dock-row{position:relative;display:flex;justify-content:space-between;margin:0 -10px;--sz:84px}
   .ico{position:relative;width:104px;display:flex;flex-direction:column;align-items:center;color:inherit;text-decoration:none;outline:none;-webkit-tap-highlight-color:transparent}
-  .ico-tile{position:relative;display:block;width:var(--sz);height:var(--sz);flex:none;transform-origin:50% 100%;transform:translateY(calc(var(--m,0)*-6px)) scale(calc(1 + var(--m,0)*.34));transition:transform .12s linear}
+  .ico-tile{position:relative;display:block;width:var(--sz);height:var(--sz);flex:none;transform-origin:50% 60%;transform:scale(calc(1 + var(--m,0)*.18));transition:transform .12s linear}
   .ico-tile::before{content:"";position:absolute;inset:1px;border-radius:23.5%;box-shadow:0 1px 2px rgba(16,24,40,.16),0 10px 22px -8px rgba(16,24,40,.38);transition:box-shadow .3s}
   .ico:hover .ico-tile::before{box-shadow:0 2px 4px rgba(16,24,40,.16),0 20px 32px -10px rgba(16,24,40,.45)}
   /* the canvas is larger than the tile so characters can step out of the icon */
@@ -291,7 +291,7 @@
   .ico:focus-visible .kind{opacity:0}.ico:focus-visible .go{opacity:1;transform:none}
   @media (max-width:640px){
     /* phones: every icon in view, like a phone's home screen (3 + 2; four icons sit 2 + 2) */
-    .dock{margin:0 -20px;padding:48px 20px 0;overflow-x:clip}
+    .dock{margin:0 -20px;padding:30px 20px 0;overflow-x:clip}
     .dock-row{flex-wrap:wrap;justify-content:center;gap:34px 0;margin:0 -4px;--sz:clamp(74px,22vw,92px)}
     .ico{flex:none;width:33.33%}
     .ico:first-child:nth-last-child(4),.ico:first-child:nth-last-child(4)~.ico{width:42%}
