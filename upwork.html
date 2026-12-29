@@ -291,11 +291,11 @@
   @media (hover:hover){.ico:hover .kind{opacity:0;transform:translateY(-5px)}.ico:hover .go{opacity:1;transform:none}}
   .ico:focus-visible .kind{opacity:0}.ico:focus-visible .go{opacity:1;transform:none}
   @media (max-width:640px){
-    /* phones: the dock slides sideways */
-    .dock{margin:4px -20px 0;padding:50px 20px 6px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scrollbar-width:none}
-    .dock::-webkit-scrollbar{display:none}
-    .dock-row{width:max-content;gap:12px;margin:0 -9px;--sz:80px}
-    .ico{flex:none;width:98px;scroll-snap-align:center}
+    /* phones: every icon in view, like a phone's home screen (3 + 2; four icons sit 2 + 2) */
+    .dock{margin:0 -20px;padding:48px 20px 0;overflow-x:clip}
+    .dock-row{flex-wrap:wrap;justify-content:center;gap:34px 0;margin:0 -4px;--sz:clamp(74px,22vw,92px)}
+    .ico{flex:none;width:33.33%}
+    .ico:first-child:nth-last-child(4),.ico:first-child:nth-last-child(4)~.ico{width:42%}
   }
   @media (prefers-reduced-motion:reduce){.ico-tile{transition:none}}
   .proj .desc{font-size:14px;line-height:21.7px;color:var(--muted);text-wrap:balance}
