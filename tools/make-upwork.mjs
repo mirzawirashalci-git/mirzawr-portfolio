@@ -43,7 +43,7 @@ step('games', /href="\/(kaiju-roar|paws-panic|smash-monday)"/g, 'href="/$1?from=
 
 // 6. Anemone Cove is hidden here: the game file is kept as-is and its only
 //    exit ("Go to mirzawr.com") leads to the main site, which has contact info.
-step('anemone', /\n      <a class="obj" data-art="anemone" href="\/anemone-cove">[\s\S]*?<\/a>(?=\n)/, '', 1);
+step('anemone', /\n      <a class="ico" data-art="anemone" href="\/anemone-cove">[\s\S]*?<\/a>(?=\n)/, '', 1);
 
 // Final safety check: no contact info left
 for (const bad of ['@gmail', 'mailto:', 'linkedin.com', 'instagram.com', 'github.com', 'js-copy', 'js-talk']) {
