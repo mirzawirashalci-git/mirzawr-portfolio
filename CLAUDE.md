@@ -32,7 +32,7 @@ Owner: Mirza (product designer, not a developer). Talk to him in Indonesian, pla
 
 ## Design rules kept so far
 - Home: soft blue gradient, top underwater light shafts + bottom caustics (WebGL), pixel clownfish follows cursor.
-- Personal Projects = a dock of moving app icons (`.dock-row`, script "Project icons" in index.html, sprites in `assets/icons/`). Each icon keeps its project's own style; name + short category label, no description. When a sprite file changes, bump `V` in that script. Mirza compared this with free-standing objects and kept the dock (Dec 2026). Characters may leave the tile, but nothing may look cut off (canvas = 1.8 x 1.6 tiles).
+- Personal Projects = a dock of moving app icons (`.dock-row`, script "Project icons" in index.html, sprites in `assets/icons/`). Each icon keeps its project's own style; name + short category label, no description. When a sprite file changes, bump `V` in that script. Mirza compared this with free-standing objects and kept the dock (Dec 2026). Characters may leave the tile, but nothing may look cut off (canvas = 1.8 x 1.6 tiles). Anemone Cove = side view with the slow sway; Mirza rejected a top-down version.
 - Study case pages: white background, no effects, no fish, no bubbles; Back pill in bottom nav.
 - Browser title always "Mirza's Portfolio".
 - Social preview: `og-image.jpg` (1200×630) + OG/Twitter meta tags in index.html head. When the image changes, bump `?v=` in both og:image and twitter:image, then re-scrape in Meta Sharing Debugger (developers.facebook.com/tools/debug) for mirzawr.com and www.mirzawr.com.

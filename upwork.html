@@ -1436,7 +1436,7 @@ const KAIJU_REX = [
    Every icon is one canvas covering 1.8 x 1.6 tiles (tile at x .4, y .55), so a character can leave the tile.
    Only one icon in a row performs at a time; the others idle. Hover = perform right away. */
 (() => {
-  const V = '2', src = f => `assets/icons/${f}?v=${V}`;
+  const V = '3', src = f => `assets/icons/${f}?v=${V}`;
   const queue = [], img = f => { const i = new Image(); queue.push(() => i.src = src(f)); return i; };   // files load when the dock is near the screen
   const ok = i => i.complete && i.naturalWidth > 0;
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1543,8 +1543,8 @@ const KAIJU_REX = [
     return { dur: 3.2, draw(c, t, dt, a) {
       const k = a < 0 ? 0 : Math.sin(Math.PI * clamp(a / this.dur, 0, 1)); ph = (ph + dt * (.15 + .16 * k)) % 1;
       const f = Math.floor(ph * 96) % 96, X = f % 12, Y = Math.floor(f / 12); c.imageSmoothingQuality = 'high';
-      if (ok(anP)) { const q = 1 / 272, w = 103 * q, h = 220 * q, y = -.3 + 60 * q; for (const s of [0, 1]) c.drawImage(anP, X * 206 + s * 103, Y * 220, 103, 220, s ? 1.15 - w : -.15, y, w, h); }
-      inTile(c, r, () => { c.fillStyle = '#5fb3a0'; c.fillRect(0, 0, 1, 1); if (ok(anT)) c.drawImage(anT, X * 272, Y * 272, 272, 272, 0, 0, 1, 1); });
+      if (ok(anP)) { const q = 1 / 272, w = 103 * q, h = 220 * q, y = -.3 + 30 * q; for (const s of [0, 1]) c.drawImage(anP, X * 206 + s * 103, Y * 220, 103, 220, s ? 1.15 - w : -.15, y, w, h); }
+      inTile(c, r, () => { c.fillStyle = '#1c97ac'; c.fillRect(0, 0, 1, 1); if (ok(anT)) c.drawImage(anT, X * 272, Y * 272, 272, 272, 0, 0, 1, 1); });
       edge(c, r); } };
   }
 
