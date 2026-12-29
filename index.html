@@ -1450,7 +1450,7 @@ const KAIJU_REX = [
    Every icon is one canvas covering 1.8 x 1.6 tiles (tile at x .4, y .55), so a character can leave the tile.
    Only one icon in a row performs at a time; the others idle. Hover = perform right away. */
 (() => {
-  const V = '7', src = f => `assets/icons/${f}?v=${V}`;
+  const V = '8', src = f => `assets/icons/${f}?v=${V}`;
   const queue = [], img = f => { const i = new Image(); queue.push(() => i.src = src(f)); return i; };   // files load when the dock is near the screen
   const ok = i => i.complete && i.naturalWidth > 0;
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
